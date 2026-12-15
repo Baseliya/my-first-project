@@ -1,0 +1,42 @@
+// Перевірка логіки ART DISCOVERY та хронології: npm run test:logic
+import assert from 'node:assert/strict';
+import { questions } from '../src/data/discovery.config';
+import { computeResult, scoreAnswers } from '../src/utils/discovery';
+import { academicYearOf, effectiveStatus, filterChrono, sortChrono } from '../src/utils/chronology';
+import type { EventItem } from '../src/data/types';
+
+const pick = (map: Record<string, string>) => ({ age: 'a-8-9', ...map });
+const allSame = (opt: string) => Object.fromEntries(questions.filter((q) => q.kind === 'interest').map((q) => [q.id, opt]));
+
+// 8 запитань, 1 вікове
+assert.equal(questions.length, 8);
+assert.equal(questions.filter((q) => q.kind === 'age').length, 1);
+for (const q of questions.filter((q) => q.kind === 'interest')) assert.ok(q.options.some((o) => o.neutral), `${q.id}: нема «не визначилась»`);
+
+// Послідовний вибір гітари/піаніно/малювання → чіткий лідер
+let r = computeResult(pick({ 'free-time': 'draw', attention: 'colors', gift: 'easel', way: 'mood', show: 'picture', sound: 'art', learn: 'paint' }));
+assert.deepEqual(r.recommended, ['visual']); assert.equal(r.explorer, false);
+r = computeResult(pick({ 'free-time': 'keys', attention: 'keys', gift: 'digital', way: 'notes', show: 'keys', sound: 'piano', learn: 'play' }));
+assert.equal(r.recommended[0], 'piano');
+
+// Усі «не визначилась» → однакові бали → Творчий дослідник
+const und = computeResult(pick(allSame('undecided')));
+assert.equal(und.explorer, true); assert.deepEqual(und.recommended, []);
+const t = scoreAnswers(pick(allSame('undecided')));
+assert.equal(new Set(Object.values(t)).size, 1);
+
+// Вік не впливає на бали, але дає примітку для гітари (<7)
+const young = computeResult({ ...pick({ 'free-time': 'tap', attention: 'strings', gift: 'guitar', way: 'accomp', show: 'self-accomp', sound: 'guitar', learn: 'accomp' }), age: 'a-6' });
+const older = computeResult({ ...pick({ 'free-time': 'tap', attention: 'strings', gift: 'guitar', way: 'accomp', show: 'self-accomp', sound: 'guitar', learn: 'accomp' }), age: 'a-10-12' });
+assert.deepEqual(young.totals, older.totals);
+assert.equal(young.ageNotes.length, 1); assert.equal(older.ageNotes.length, 0);
+assert.ok(young.recommended.length >= 1 && young.recommended.length <= 3);
+
+// Хронологія
+const mk = (id: string, d: string | null): EventItem => ({ id, title: id, eventDate: d, publishedAt: '2026-12-15', updatedAt: '2026-12-15', category: 'Концерт', publishStatus: 'published', eventStatus: 'planned', summary: '' });
+const list = [mk('nov', '2026-11-10'), mk('dec', '2026-12-04T16:00'), mk('old', '2024-03-01'), mk('nodate', null)];
+assert.deepEqual(sortChrono(list).map((e) => e.id), ['dec', 'nov', 'old', 'nodate']);
+assert.equal(academicYearOf('2026-12-04'), '2026–2027'); assert.equal(academicYearOf('2027-05-29'), '2026–2027'); assert.equal(academicYearOf('2024-08-31'), '2023–2024');
+assert.equal(effectiveStatus(list[1], '2026-12-15'), 'held'); assert.equal(effectiveStatus(list[1], '2026-12-04'), 'planned');
+assert.deepEqual(filterChrono(list, { year: 2026, month: 11 }).map((e) => e.id), ['nov']);
+console.log('Усі перевірки логіки пройдено ✓');

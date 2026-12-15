@@ -1,0 +1,46 @@
+/* Шапка */
+.header { position: sticky; top: 0; z-index: 100; background: rgba(40, 29, 53, .94); backdrop-filter: blur(10px); color: var(--pearl); border-bottom: 1px solid rgba(255,255,255,.08); }
+.header__in { display: flex; align-items: center; gap: 18px; min-height: var(--header-h); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+.brand__logo { width: 46px; height: 46px; border-radius: 50%; background: #fff; padding: 3px; object-fit: contain; }
+.brand__t { display: grid; line-height: 1.1; }
+.brand__t b { font-family: var(--font-display); font-size: 1.45rem; letter-spacing: .02em; }
+.brand__t span { font-size: .68rem; opacity: .75; letter-spacing: .04em; }
+.nav { display: none; gap: 2px; align-items: center; }
+.nav a { text-decoration: none; padding: .5em .7em; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; transition: background .2s; }
+.nav a:hover { background: rgba(255,255,255,.1); }
+.nav a[aria-current='page'] { background: rgba(197,219,116,.18); color: var(--lime); }
+.header__cta { display: none; white-space: nowrap; }
+.brand__t span { white-space: nowrap; }
+@media (min-width: 1180px) and (max-width: 1499px) { .brand__t span { display: none; } }
+.icon-btn { background: rgba(255,255,255,.1); border: 0; color: inherit; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.icon-btn:hover { background: rgba(255,255,255,.2); }
+.icon-btn[aria-pressed='false'] { opacity: .6; }
+@media (min-width: 1180px) { .nav { display: flex; } .header__cta { display: inline-flex; } .menu-btn { display: none; } }
+.drawer { position: fixed; inset: var(--header-h) 0 0 0; background: var(--plum); color: var(--pearl); padding: 20px clamp(16px,4vw,40px) 40px; overflow-y: auto; z-index: 99; display: grid; align-content: start; gap: 4px; animation: fadein .25s var(--ease); }
+.drawer a { text-decoration: none; padding: .85em 1em; border-radius: var(--radius-s); font-size: 1.1rem; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.08); }
+.drawer a[aria-current='page'] { color: var(--lime); }
+.drawer .btn { margin-top: 14px; justify-content: center; border-bottom: 0; }
+@keyframes fadein { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Футер */
+.footer { background: var(--plum); color: var(--pearl); padding-block: 56px 28px; position: relative; overflow: hidden; }
+.footer__grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
+@media (min-width: 800px) { .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+.footer h3 { font-size: 1.2rem; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: .12em; opacity: .7; }
+.footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.footer a { text-decoration: none; opacity: .9; }
+.footer a:hover { color: var(--lime); opacity: 1; }
+.footer__bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: .82rem; opacity: .7; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+/* Внутрішні сторінки */
+.page-hero { background: var(--plum); color: var(--pearl); position: relative; overflow: hidden; padding-block: clamp(44px, 7vw, 96px) clamp(60px, 8vw, 110px); }
+.page-hero .lead { color: var(--on-dark-soft); }
+.page-hero__art { position: absolute; right: -6%; top: 50%; transform: translateY(-50%); width: min(60vw, 560px); opacity: .55; pointer-events: none; }
+.page-hero .container { position: relative; }
+.wave-sep { display: block; width: 100%; height: clamp(30px, 5vw, 64px); margin-top: -1px; }
+.breadcrumbs { font-size: .8rem; opacity: .75; margin-bottom: 1.2em; }
+.breadcrumbs a { text-decoration: none; } .breadcrumbs a:hover { text-decoration: underline; }
+.prose { max-width: 68ch; } .prose h2 { margin-top: 1.4em; }
+.cols { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
+@media (min-width: 800px) { .cols--2 { grid-template-columns: 1fr 1fr; } .cols--3 { grid-template-columns: repeat(3, 1fr); } .cols--side { grid-template-columns: 1.6fr 1fr; } }
