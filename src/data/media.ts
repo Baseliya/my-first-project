@@ -9,6 +9,11 @@ export const media = {
     alt: 'Коридор Одеської школи мистецтв №16: настінний стенд із нотним станом і салатові дивани',
     consentConfirmed: true,
   } as MediaRef,
+  heroReference: {
+    src: asset('/images/school/hero-reference.webp'),
+    alt: 'Ілюстрація: дівчинка в легкій сукні грає на піаніно, поруч сидить кошеня, навколо квіти',
+    consentConfirmed: true,
+  } as MediaRef,
   corridorStand: {
     src: asset('/images/school/corridor-music-stand.webp'),
     alt: 'Коридор школи: настінний стенд із нотним станом та світло-зелені дивани',

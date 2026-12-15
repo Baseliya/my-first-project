@@ -39,7 +39,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero__photo"><img src={media.corridorHero.src} alt={media.corridorHero.alt} width="1280" height="1185" fetchPriority="high" /></div>
+        <div className="hero__photo"><img src={media.heroReference.src} alt={media.heroReference.alt} width="1035" height="1280" fetchPriority="high" /></div>
         <div className="hero__floor" aria-hidden="true" />
         <ResonanceGraphic className="hero__art" variant="symphony" />
         <div className="container hero__in">
