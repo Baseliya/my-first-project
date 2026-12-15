@@ -23,6 +23,8 @@ const Lazy = {
   Cabinet: lazy(() => import('./pages/Cabinet')),
   Payment: lazy(() => import('./pages/Payment')),
   Crm: lazy(() => import('./pages/Crm')),
+  LabGames: lazy(() => import('./pages/LabGames')),
+  Admin: lazy(() => import('./pages/Admin')),
   NotFound: lazy(() => import('./pages/NotFound')),
 };
 
@@ -51,6 +53,9 @@ export default function App() {
           <Route path="cabinet" element={<Lazy.Cabinet />} />
           <Route path="payment" element={<Lazy.Payment />} />
           <Route path="crm" element={<Lazy.Crm />} />
+          <Route path="lab/games" element={<Lazy.LabGames />} />
+          <Route path="lab/games/:id" element={<Lazy.LabGames />} />
+          <Route path="admin" element={<Lazy.Admin />} />
           <Route path="*" element={<Lazy.NotFound />} />
         </Route>
       </Routes>

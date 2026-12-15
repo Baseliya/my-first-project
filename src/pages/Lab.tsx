@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { PageHero } from '../components/PageHero';
 import { LissajousLab } from '../components/LissajousLab';
 import { SoonBadge } from '../components/DemoNotice';
@@ -20,6 +21,9 @@ export default function Lab() {
               </article>
             ))}
           </div>
+          <Link to="/lab/games" className="tile tile--lime lab-cta" style={{ marginTop: 18 }}>
+            <span className="eyebrow">ART LAB · ІГРИ</span><h2 style={{ margin: '4px 0' }}>Навчальні ігри та завдання</h2>
+            <p>Вікторини, аудіовікторини, музична пам’ять, ритм, кольори й творчі квести. Проходьте ігри та збирайте «Перлини мистецтва».</p></Link>
           <h2 id="harmony" style={{ marginTop: 56 }}>HARMONY LAB: фігури Ліссажу</h2>
           <p className="lead">Змінюйте співвідношення частот і фазу: так виглядають два коливання, що звучать разом. Прості співвідношення (1:2, 2:3, 3:4) дають гармонійні візерунки — як консонанси в музиці.</p>
           <LissajousLab />

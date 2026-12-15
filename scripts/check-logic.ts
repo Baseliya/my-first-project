@@ -77,4 +77,27 @@ assert.equal(STATUSES.length, 11);
 assert.equal(funnel(demoLeads).reduce((s, x) => s + x.count, 0), demoLeads.length);
 assert.ok(demoTasks.some((t) => isOverdueTask(t)));
 assert.ok(conversion(demoLeads) >= 0 && typeof isOverdueContact === 'function');
+
+import { computeScore, can as canLab, validateGame, validateMedia, visibleToStudents } from '../src/data/games/logic';
+import { seedGames } from '../src/data/games/seed';
+import { TEMPLATES, createGame } from '../src/data/games/templates';
+const sc = { perCorrect: 10, hintPenalty: 3, passPercent: 60 };
+assert.deepEqual(computeScore(sc, { correct: 4, total: 4, hints: 0 }), { points: 40, max: 40, percent: 100, passed: true });
+assert.equal(computeScore(sc, { correct: 2, total: 4, hints: 1 }).points, 17);
+assert.equal(computeScore(sc, { correct: 0, total: 4, hints: 5 }).points, 0);            // не йде в мінус
+assert.equal(computeScore(sc, { correct: 2, total: 4, hints: 0 }).passed, false);
+assert.ok(seedGames.filter((g) => g.status !== 'archived').every((g) => validateGame(g).length === 0), 'демо-ігри мають бути валідні');
+for (const t of TEMPLATES) assert.deepEqual(validateGame({ ...createGame(t.type, 'x', 'teacher', 1), topic: 'Тема' } as never), [], `шаблон ${t.type}`);
+const g = seedGames.find((x) => x.status === 'review')!; const gp = seedGames.find((x) => x.status === 'published')!; const ga = seedGames.find((x) => x.status === 'approved')!;
+assert.ok(!canLab('student', 'edit', g) && !canLab('student', 'publish', ga));
+assert.ok(!canLab('teacher', 'publish', ga) && !canLab('teacher', 'delete', g) && !canLab('teacher', 'edit', gp));
+assert.ok(canLab('teacher', 'create') && canLab('teacher', 'submit', seedGames.find((x) => x.status === 'draft')!));
+assert.ok(canLab('editor', 'publish', ga) && !canLab('editor', 'publish', g) && !canLab('editor', 'approve', g) && !canLab('editor', 'delete', gp));
+assert.ok(canLab('director', 'approve', g) && canLab('director', 'delete', gp) && !canLab('director', 'approve', gp));
+assert.ok(visibleToStudents(seedGames).every((x) => x.status === 'published'));
+assert.ok(validateGame({ ...createGame('module', 'x', 'teacher', 1), html: '<script>fetch("https://evil.example.com")</script>' } as never).length > 0);
+assert.ok(validateGame({ ...createGame('module', 'x', 'teacher', 1), html: '<iframe src=a></iframe>' + ' '.repeat(30) } as never).length > 0);
+assert.ok(validateMedia('image', { name: 'a.svg', type: 'image/svg+xml', size: 10 }));
+assert.ok(validateMedia('audio', { name: 'a.mp3', type: 'audio/mpeg', size: 20_000_000 }));
+assert.equal(validateMedia('video', { name: 'a.mp4', type: 'video/mp4', size: 1000 }), null);
 console.log('Усі перевірки логіки пройдено ✓');
