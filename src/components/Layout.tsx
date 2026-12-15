@@ -1,20 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Menu, Waves, X } from 'lucide-react';
+import { Waves } from 'lucide-react';
 import { contacts, footerExtra, navItems, site } from '../data/site';
 import { useMotion } from '../hooks/useMotion';
 import { ResonanceGraphic } from './ResonanceGraphic';
 
 function Header() {
-  const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
   const { enabled, toggle } = useMotion();
-  useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
-  }, []);
   return (
     <header className="header">
       <div className="container header__in">
@@ -22,20 +14,14 @@ function Header() {
           <img className="brand__logo" src={site.logo.src} alt="" />
           <span className="brand__t"><b>{site.brand}</b><span>Одеська школа мистецтв №16</span></span>
         </Link>
+        <nav className="nav" aria-label="Головна навігація">
+          {navItems.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'}>{n.label}</NavLink>)}
+        </nav>
         <button className="icon-btn" onClick={toggle} aria-pressed={enabled} aria-label={enabled ? 'Вимкнути анімацію' : 'Увімкнути анімацію'} title="Анімація">
           <Waves size={20} />
         </button>
         <Link to="/admission" className="btn btn--lime btn--sm header__cta">Вступ до школи</Link>
-        <button className="icon-btn menu-btn" aria-expanded={open} aria-controls="drawer" aria-label={open ? 'Закрити меню' : 'Відкрити меню'} onClick={() => setOpen((o) => !o)}>
-          {open ? <X /> : <Menu />}
-        </button>
       </div>
-      {open && (
-        <nav id="drawer" className="drawer" aria-label="Мобільна навігація">
-          {navItems.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'}>{n.label}</NavLink>)}
-          <Link to="/admission" className="btn btn--lime">Вступ до школи</Link>
-        </nav>
-      )}
     </header>
   );
 }
