@@ -1,0 +1,42 @@
+/* ART CRM 16 — оболонка окремого демо-застосунку (ART BENTO) */
+body { background: var(--pearl); }
+.capp { min-height: 100vh; display: flex; flex-direction: column; }
+.capp__top { position: relative; background: var(--plum); color: var(--pearl); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px clamp(12px, 3vw, 28px); }
+.capp__brand { display: flex; align-items: center; gap: 10px; min-width: 0; } .capp__brand img { border-radius: 10px; object-fit: cover; }
+.capp__brand b { font-family: var(--font-display); font-size: 1.35rem; display: block; line-height: 1.1; } .capp__brand small { color: var(--rose); font-size: .72rem; }
+.capp__tools { display: flex; align-items: flex-end; gap: 10px; }
+.capp__role { display: grid; gap: 3px; font-size: .68rem; font-weight: 700; color: var(--rose); } .capp__role select { padding: 8px 10px; border-radius: 10px; border: 0; font: inherit; font-size: .85rem; min-height: 40px; max-width: 200px; }
+.capp__bell { position: relative; width: 42px; height: 42px; border-radius: 12px; border: 0; background: var(--lime); color: var(--plum); display: grid; place-items: center; cursor: pointer; }
+.capp__bell i { position: absolute; top: -6px; right: -6px; background: var(--rose); color: var(--plum); font-style: normal; font-size: .68rem; font-weight: 800; border-radius: 99px; padding: 1px 6px; }
+.capp__notes { position: absolute; right: clamp(12px, 3vw, 28px); top: calc(100% + 6px); z-index: 20; width: min(360px, calc(100vw - 24px)); background: #fff; color: var(--ink); border-radius: 16px; padding: 14px; box-shadow: 0 14px 40px rgba(40, 29, 53, .25); font-size: .85rem; }
+.capp__banner { margin: 0; background: #f1e8c9; color: var(--plum); padding: 8px clamp(12px, 3vw, 28px); font-size: .82rem; display: flex; gap: 8px; align-items: flex-start; } .capp__banner svg { flex: none; margin-top: 2px; }
+.capp__body { flex: 1; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; padding: 18px clamp(12px, 3vw, 28px) 40px; max-width: 1500px; width: 100%; margin: 0 auto; }
+.capp__nav { display: grid; gap: 4px; align-content: start; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.capp__nav button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 14px; border: 0; background: transparent; color: var(--plum); font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer; min-height: 44px; }
+.capp__nav button:hover { background: #ebe3d7; } .capp__nav button.is-on { background: var(--plum); color: var(--pearl); } .capp__nav button.is-on svg { color: var(--lime); }
+.capp__main { min-width: 0; grid-template-columns: minmax(0, 1fr); display: grid; gap: 12px; align-content: start; }
+.capp__h { font-family: var(--font-display); font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0; line-height: 1.1; }
+.capp__main h3 { font-family: var(--font-display); font-size: 1.4rem; margin: 6px 0 0; }
+.stack { display: grid; gap: 14px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.cols--2 { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols--2 > * { min-width: 0; grid-column: auto; }
+.grid2 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 8px 0; } .grid2 > * { min-width: 0; }
+.code { background: var(--plum); color: var(--pearl); border-radius: 14px; padding: 12px; font-size: .78rem; overflow: auto; max-width: 100%; margin: 6px 0; }
+.flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.flow__s { position: relative; background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow-s); display: grid; gap: 4px; font-size: .82rem; align-content: start; } .flow__s b { color: var(--plum); }
+.flow__a { position: absolute; right: -14px; top: 50%; color: var(--plum); background: var(--lime); border-radius: 99px; padding: 2px; z-index: 1; }
+.cal__h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal__w { font-size: .7rem; font-weight: 700; text-align: center; color: var(--ink-soft); }
+.cal__d { position: relative; aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: .82rem; cursor: pointer; padding: 0; min-height: 40px; }
+.cal__d.has { background: var(--lavender); font-weight: 800; } .cal__d.is-sel { outline: 3px solid var(--plum); }
+.cal__d i { position: absolute; right: 3px; bottom: 2px; font-style: normal; font-size: .62rem; background: var(--plum); color: #fff; border-radius: 99px; padding: 0 5px; }
+@media (max-width: 899px) {
+  .capp__body { grid-template-columns: minmax(0, 1fr); }
+  .capp__nav { position: static; display: flex; overflow-x: auto; max-height: none; gap: 6px; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .capp__nav button { flex: none; white-space: nowrap; background: #fff; scroll-snap-align: start; }
+  .cols--2 { grid-template-columns: minmax(0, 1fr); }
+  .flow__a { display: none; }
+}
+@media (max-width: 480px) { .capp__brand small { display: none; } .capp__role select { max-width: 150px; } }
+.capp__main > *, .stack > * { min-width: 0; max-width: 100%; }
+.filters { max-width: 100%; }

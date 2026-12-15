@@ -36,9 +36,32 @@ function Detail({ lead, onClose }: { lead: Lead; onClose: () => void }) {
   );
 }
 
-export function AdmissionModule() {
+export function AddLead({ onAdded }: { onAdded?: (id: string) => void }) {
+  const { addLead } = useCrm16();
+  const [o, setO] = useState(false);
+  const [f, setF] = useState({ parentName: '', phone: '', childAge: '8', dir: 'undecided', owner: OWNERS[0] });
+  const bad = f.parentName.trim().length < 2 || f.phone.replace(/\D/g, '').length < 10 || Number(f.childAge) < 3 || Number(f.childAge) > 18;
+  if (!o) return <p><button className="btn btn--lime btn--sm" onClick={() => setO(true)}>+ Додати демо-заявку</button></p>;
+  return (
+    <form className="tile tile--lavender" onSubmit={(e) => { e.preventDefault(); if (bad) return; const id = addLead({ parentName: f.parentName.trim(), phone: f.phone.trim(), childAge: Number(f.childAge), chosenDirection: f.dir as DirectionId | 'undecided', source: 'phone', owner: f.owner }, 'додано працівником вручну'); setO(false); setF({ ...f, parentName: '', phone: '' }); onAdded?.(id); }}>
+      <span className="eyebrow">Нова демо-заявка (вигадані дані)</span>
+      <div className="grid2">
+        <label className="field"><span>Ім’я батьків *</span><input value={f.parentName} onChange={(e) => setF({ ...f, parentName: e.target.value })} placeholder="Демо-батьки 99" /></label>
+        <label className="field"><span>Телефон *</span><input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} placeholder="+380 00 000 00 99" /></label>
+        <label className="field"><span>Вік дитини *</span><input type="number" min={3} max={18} value={f.childAge} onChange={(e) => setF({ ...f, childAge: e.target.value })} /></label>
+        <label className="field"><span>Напрям</span><select value={f.dir} onChange={(e) => setF({ ...f, dir: e.target.value })}><option value="undecided">Ще не визначилися</option>{directions.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}</select></label>
+        <label className="field"><span>Відповідальний</span><select value={f.owner} onChange={(e) => setF({ ...f, owner: e.target.value })}>{OWNERS.map((o2) => <option key={o2}>{o2}</option>)}</select></label>
+      </div>
+      <p className="muted" style={{ fontSize: '.8rem' }}>Заявку буде додано лише в демонстраційний реєстр у пам’яті сторінки.</p>
+      <div className="qitem__btns"><button className="btn btn--plum btn--sm" type="submit" disabled={bad}>Додати</button><button type="button" className="btn btn--ghost btn--sm" onClick={() => setO(false)}>Скасувати</button></div>
+    </form>
+  );
+}
+
+export function AdmissionModule({ fixedView, allowAdd }: { fixedView?: 'table' | 'kanban'; allowAdd?: boolean } = {}) {
   const { leads, moveLead } = useCrm16();
-  const [view, setView] = useState<'table' | 'kanban'>('table');
+  const [pick, setView] = useState<'table' | 'kanban'>('table');
+  const view = fixedView ?? pick;
   const [q, setQ] = useState(''); const [st, setSt] = useState(''); const [own, setOwn] = useState(''); const [dir, setDir] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const list = useMemo(() => leads.filter((l) => (!q || (l.parentName + l.phone + l.id).toLowerCase().includes(q.toLowerCase())) && (!st || l.status === st) && (!own || l.owner === own) && (!dir || l.chosenDirection === dir)), [leads, q, st, own, dir]);
@@ -50,11 +73,12 @@ export function AdmissionModule() {
         <label>Статус<select value={st} onChange={(e) => setSt(e.target.value)}><option value="">Усі</option>{STATUSES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
         <label>Відповідальний<select value={own} onChange={(e) => setOwn(e.target.value)}><option value="">Усі</option>{OWNERS.map((o) => <option key={o}>{o}</option>)}</select></label>
         <label>Напрям<select value={dir} onChange={(e) => setDir(e.target.value)}><option value="">Усі</option>{directions.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}<option value="undecided">Ще не визначилися</option></select></label>
-        <div className="tabs" role="group" aria-label="Вигляд" style={{ margin: 0 }}>
+        {!fixedView && <div className="tabs" role="group" aria-label="Вигляд" style={{ margin: 0 }}>
           <button aria-pressed={view === 'table'} aria-selected={view === 'table'} onClick={() => setView('table')}><Table2 size={14} style={{ display: 'inline', verticalAlign: '-2px' }} /> Таблиця</button>
           <button aria-pressed={view === 'kanban'} aria-selected={view === 'kanban'} onClick={() => setView('kanban')}><KanbanSquare size={14} style={{ display: 'inline', verticalAlign: '-2px' }} /> Kanban</button>
-        </div>
+        </div>}
       </div>
+      {allowAdd && <AddLead onAdded={setOpen} />}
       {lead && <Detail lead={lead} onClose={() => setOpen(null)} />}
       {view === 'table' ? (
         <div className="tablewrap"><table className="tbl"><thead><tr><th>№</th><th>Надійшла</th><th>Батьки</th><th>Телефон</th><th>Вік</th><th>Напрям</th><th>Рекомендовано</th><th>Джерело</th><th>Відповідальний</th><th>Статус</th><th>Наст. контакт</th><th>Консультація</th></tr></thead><tbody>

@@ -11,6 +11,7 @@ interface Ctx {
   moveLead: (id: string, s: LeadStatus) => void;
   addComment: (id: string, text: string) => void;
   toggleTask: (id: string) => void;
+  addLead: (l: Omit<Lead, 'id' | 'createdAt' | 'status' | 'comments' | 'communications'>, via?: string) => string;
 }
 const C = createContext<Ctx | null>(null);
 const stamp = () => new Date().toISOString().slice(0, 16).replace('T', ' ');
@@ -31,6 +32,9 @@ export function Crm16Provider({ children }: { children: ReactNode }) {
       if (patch.consultationAt) setNotes((n) => [{ id: Date.now(), at: stamp(), kind: 'consult', text: `Заплановано консультацію ${id}: ${patch.consultationAt!.replace('T', ' ')}` }, ...n]); },
     moveLead: (id, s) => { setLeads((x) => x.map((l) => (l.id === id ? { ...l, status: s, communications: [...l.communications, { at: stamp(), channel: 'system', text: `Статус → ${statusLabel(s)}`, by: role ?? 'система' }] } : l))); log(`Статус ${id} → ${s}`); },
     addComment: (id, text) => { setLeads((x) => x.map((l) => (l.id === id ? { ...l, comments: [...l.comments, text] } : l))); log(`Коментар до ${id}`); },
+    addLead: (l, via = 'вручну (демо)') => { const id = `A-2026-${String(leads.length + 1).padStart(4, '0')}`; const at = stamp();
+      setLeads((x) => [{ ...l, id, createdAt: at.replace(' ', 'T'), status: 'new', comments: [], communications: [{ at, channel: 'system', text: `Заявку додано: ${via}`, by: 'система' }] }, ...x]);
+      setNotes((n) => [{ id: Date.now(), at, kind: 'lead', text: `Нова заявка ${id} (демо, ${via})` }, ...n]); log(`Додано заявку ${id}`); return id; },
     toggleTask: (id) => { setTasks((x) => x.map((t) => (t.id === id ? { ...t, done: !t.done } : t))); log(`Завдання ${id}`); },
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [role, leads, tasks, notes, audit]);
