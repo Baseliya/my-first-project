@@ -10,6 +10,8 @@ export interface Teacher {
   name: string;
   directionIds: DirectionId[];
   position?: string;
+  /** Предмети/напрями так, як їх надала школа (без доповнень). */
+  subjects?: string;
   bio?: string; // лише підтверджена інформація
   photo?: MediaRef;
   isTemplate?: boolean;
@@ -17,5 +19,20 @@ export interface Teacher {
 
 /** Біографії, категорії та нагороди не вигадуємо. Додавайте викладачів лише з підтверджених даних. */
 export const teachers: Teacher[] = [
-  { slug: 'shablon', name: 'Прізвище Ім’я По батькові', directionIds: [], position: 'Посада', bio: 'Тут буде підтверджена біографічна довідка викладача, затверджена ним та адміністрацією.', isTemplate: true },
+  // Перелік наданий школою. Біографії, категорії, фото й контакти не додаємо без підтвердження та письмової згоди викладача.
+  { slug: 'anastasiia-yuriivna', name: 'Анастасія Юріївна', directionIds: ['visual'], subjects: 'Образотворче мистецтво' },
+  { slug: 'alla-volodymyrivna', name: 'Алла Володимирівна', directionIds: [], subjects: 'Теоретичні дисципліни' },
+  { slug: 'mariia-mykhailivna', name: 'Марія Михайлівна', directionIds: ['voice'], subjects: 'Сольний спів, вокальний ансамбль' },
+  { slug: 'herasymiuk-natalia', name: 'Герасимюк Наталя', directionIds: ['piano'], subjects: 'Фортепіано' },
+  { slug: 'svitlana-volodymyrivna', name: 'Світлана Володимирівна', directionIds: ['piano'], subjects: 'Фортепіано' },
+  { slug: 'olena-vasylivna', name: 'Олена Василівна', directionIds: ['voice'], subjects: 'Сольний спів' },
+  { slug: 'olha-vasylivna', name: 'Ольга Василівна', directionIds: ['piano'], subjects: 'Фортепіано' },
+  { slug: 'oleh-mykolaiovych', name: 'Олег Миколайович', directionIds: [] },
+  { slug: 'marharyta-volodymyrivna', name: 'Маргарита Володимирівна', directionIds: [] },
+  { slug: 'mariia-volodymyrivna', name: 'Марія Володимирівна', directionIds: [] },
+  { slug: 'olha-serhiivna', name: 'Ольга Сергіївна', directionIds: [] },
+  { slug: 'svitlana-oleksiivna', name: 'Світлана Олексіївна', directionIds: [] },
+  { slug: 'bohdan-volodymyrovych', name: 'Богдан Володимирович', directionIds: [] },
+  { slug: 'maryna-oleksandrivna', name: 'Марина Олександрівна', directionIds: [] },
+  { slug: 'natalia-viktorivna', name: 'Наталя Вікторівна', directionIds: [] },
 ];
