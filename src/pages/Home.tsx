@@ -56,11 +56,6 @@ export default function Home() {
             <p className="hero__brand">{site.brand}</p>
           </div>
         </div>
-        <Link to="/discovery" className="hero__pearls" aria-label="ART DISCOVERY: пройти тест і знайти свою перлину мистецтва">
-          <span className="eyebrow">ART DISCOVERY</span>
-          <b>8 запитань — і ви знайдете свою перлину мистецтва <ArrowUpRight size={18} aria-hidden="true" /></b>
-          <span className="hero__orbs" aria-hidden="true">{pearls.map((p) => <PearlOrb key={p.id} pearl={p} size={32} />)}</span>
-        </Link>
         <div className="hero__arty"><img src={mascotAssets.main.kind === 'image' ? mascotAssets.main.src : ''} alt="Арті — маскот школи" loading="eager" /></div>
       </section>
       <WaveSeparator from="#E8E8D6" to="var(--pearl)" />
@@ -76,7 +71,6 @@ export default function Home() {
               <p>Вісім запитань для дітей і батьків — і ви дізнаєтеся, з якого напряму почати. Без реєстрації.</p>
               <span className="btn btn--lime">Розпочати творчу подорож</span>
             </div>
-            <div className="orbs" aria-hidden="true">{pearls.map((p) => <PearlOrb key={p.id} pearl={p} size={64} />)}</div>
           </Link>
           <Tile to="/directions#music" cls="tile--lavender c-4 m-half" icon="music" eyebrow="MUSIC" title="Музичне мистецтво"><p>Фортепіано, гітара, укулеле, баян і акордеон, сольний спів.</p><div className="tile__pearls" aria-hidden="true">{pearls.filter((p) => p.directionId !== 'visual').map((p) => <PearlOrb key={p.id} pearl={p} size={52} />)}</div></Tile>
 
@@ -85,7 +79,7 @@ export default function Home() {
             <Photo media={media.corridorStand} position="center 30%" />
             <div className="tile__cap"><span className="eyebrow">ART TOUR</span><h3>Простір, що надихає</h3><p>Коридори, зали, класи та майстерні школи.</p></div>
           </Link>
-          <Tile to="/directions/visual-art" cls="tile--rose c-3 m-half" icon="visual" eyebrow="VISUAL ART" title="Образотворче мистецтво"><p>Створюй власний світ у кольорах.</p></Tile>
+          <Tile to="/directions/visual-art" cls="tile--rose c-3 m-half" icon="visual" eyebrow="VISUAL ART" title="Образотворче мистецтво"><p>Створюй власний світ у кольорах.</p><div className="tile__pearls" aria-hidden="true"><PearlOrb pearl={pearls.find((p) => p.directionId === 'visual')!} size={52} /></div></Tile>
           <Tile to="/lab" cls="tile--pearl c-4 m-half tile--lab" icon="lab" eyebrow="ART LAB" title="Грай. Досліджуй. Створюй"><ResonanceGraphic className="tile__deco" variant="symphony" /><p>Інтерактивна лабораторія.</p></Tile>
           {pinned && (
             <Link to={`/events/${pinned.id}`} className="tile tile--sand c-7 m-full tile--event" aria-label={`Подія: ${pinned.title}`}>
@@ -135,7 +129,7 @@ export default function Home() {
           <div className="dir-strip">
             {directions.map((d) => {
               const p = pearls.find((x) => x.directionId === d.id)!;
-              return <Link key={d.id} to={`/directions/${d.slug}`} className="dir-chip"><PearlOrb pearl={p} size={64} /><b>{d.title}</b><span>{p.name}</span></Link>;
+              return <Link key={d.id} to={`/directions/${d.slug}`} className="dir-chip"><PearlOrb pearl={p} size={112} /><b>{d.title}</b><span>{p.name}</span></Link>;
             })}
           </div>
         </div>
