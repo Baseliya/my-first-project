@@ -45,21 +45,30 @@ function Header() {
 
 function Footer() {
   const social = Object.entries(contacts.social).filter(([, v]) => v);
+  const half = Math.ceil(navItems.length / 2);
   return (
     <footer className="footer">
       <ResonanceGraphic className="footer__art" variant="symphony" />
       <div className="container">
         <div className="footer__grid">
-          <div>
-            <p className="brand__t" style={{ marginBottom: 12 }}><b style={{ fontSize: '2rem' }}>{site.brand}</b><span>{site.officialName}</span></p>
-            <p>{site.slogan}.<br /><span style={{ opacity: .7 }}>{site.sloganEn}</span></p>
-            <p style={{ opacity: .8 }}>{site.address}</p>
-            {social.length > 0 && <ul>{social.map(([k, v]) => <li key={k}><a href={v!} rel="noopener noreferrer" target="_blank">{k}</a></li>)}</ul>}
+          <div className="footer__brand">
+            <b className="footer__name">{site.brand}</b>
+            <p style={{ opacity: .8 }}>{site.officialName}</p>
+            <p>{site.slogan}. <span style={{ opacity: .65 }}>{site.sloganEn}</span></p>
           </div>
-          <div><h3>Розділи</h3><ul>{navItems.map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}</ul></div>
-          <div><h3>Ще</h3><ul>{footerExtra.map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}<li><Link to="/admission">Вступ до школи</Link></li></ul></div>
+          <div><h3>Навігація</h3><ul>{navItems.slice(0, half).map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}</ul></div>
+          <div><h3>&nbsp;</h3><ul>{navItems.slice(half).map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}<li><Link to="/admission">Вступ до школи</Link></li></ul></div>
+          <div>
+            <h3>Контакти</h3>
+            <p>{site.address}</p>
+            {contacts.phone && <p>{contacts.phone}</p>}
+            {contacts.email && <p>{contacts.email}</p>}
+            {social.length > 0 && <ul>{social.map(([k, v]) => <li key={k}><a href={v!} rel="noopener noreferrer" target="_blank">{k}</a></li>)}</ul>}
+            <ul style={{ marginTop: 6 }}>{footerExtra.filter((n) => n.to !== '/transparency').map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}</ul>
+          </div>
         </div>
-        <div className="footer__bottom"><span>© {new Date().getFullYear()} {site.officialName}</span><span>ART SPACE 16 · версія 1.1 · демонстраційна</span></div>
+        <Link to="/transparency" className="footer__open">Прозорість та інформаційна відкритість</Link>
+        <div className="footer__bottom"><span>© {new Date().getFullYear()} {site.officialName}</span><span>ART SPACE 16 · версія 1.2 · демонстраційна</span></div>
       </div>
     </footer>
   );

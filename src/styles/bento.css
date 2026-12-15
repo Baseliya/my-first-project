@@ -1,9 +1,10 @@
-/* ART BENTO — модульна сітка */
+/* ART BENTO — модульна сітка: 12 колонок; на смартфоні півширинні модулі (m-half) стають двоколонковими. */
 .bento { display: grid; gap: var(--gap); grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: dense; }
-.tile { position: relative; border-radius: var(--radius-l); padding: var(--pad); overflow: hidden; box-shadow: var(--shadow-s); min-width: 0; grid-column: span 12; transition: transform .35s var(--ease), box-shadow .35s var(--ease); display: flex; flex-direction: column; justify-content: flex-end; }
-a.tile { text-decoration: none; } a.tile:hover, .tile--hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-m); }
-.tile h2, .tile h3 { margin-bottom: .3em; }
-.tile p:last-child { margin-bottom: 0; }
+.tile { position: relative; border-radius: var(--radius-l); padding: var(--pad); overflow: hidden; box-shadow: var(--shadow-s); min-width: 0; grid-column: span 12; transition: transform .35s var(--ease), box-shadow .35s var(--ease); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+a.tile { text-decoration: none; } a.tile:hover, .tile--hover:hover { transform: translateY(-3px); box-shadow: var(--shadow-m); }
+.tile h2, .tile h3 { margin: 0; } .tile h3 { font-size: clamp(1.3rem, 1.6vw, 1.65rem); }
+.tile p { margin: 0; font-size: .95rem; } .tile .eyebrow { margin: 0; }
+.tile > .eyebrow + h3 { margin-top: 2px; }
 .tile--plum { background: var(--plum); color: var(--pearl); }
 .tile--plum .muted, .tile--plum p { color: var(--on-dark-soft); }
 .tile--pearl { background: #fff; color: var(--ink); }
@@ -11,20 +12,86 @@ a.tile { text-decoration: none; } a.tile:hover, .tile--hover:hover { transform: 
 .tile--lavender { background: var(--lavender); color: var(--plum); }
 .tile--lime { background: var(--lime); color: var(--plum); }
 .tile--sand { background: #ebe3d7; color: var(--plum); }
-.tile--photo { padding: 0; justify-content: flex-end; color: #fff; min-height: 280px; }
-.tile--photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tile--photo .tile__cap { position: relative; padding: var(--pad); background: linear-gradient(to top, rgba(40,29,53,.88), rgba(40,29,53,0)); padding-top: 70px; }
-.tile__top { margin-bottom: auto; padding-bottom: 1em; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.tile__arrow { width: 44px; height: 44px; border-radius: 50%; background: var(--plum); color: var(--pearl); display: grid; place-items: center; flex: none; transition: transform .3s var(--ease); }
+.tile--photo { padding: 0; justify-content: flex-end; color: #fff; min-height: 240px; }
+.tile--photo > img, .tile--photo > .placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile--photo .tile__cap { position: relative; width: 100%; padding: 60px var(--pad) var(--pad); background: linear-gradient(to top, rgba(40,29,53,.95) 25%, rgba(40,29,53,.55) 70%, rgba(40,29,53,0)); }
+.tile--photo .tile__cap p { margin-top: 4px; }
+.tile--min { min-height: 0; }
+
+/* Тематичні іконки: єдиний лінійний стиль */
+.ico { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; flex: none; background: rgba(40,29,53,.1); color: currentColor; margin-bottom: 6px; }
+.tile--plum .ico { background: rgba(197,219,116,.16); color: var(--lime); }
+.tile--pearl .ico { background: var(--pearl); }
+.tile__arrow { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: var(--plum); color: var(--pearl); display: grid; place-items: center; transition: transform .3s var(--ease); z-index: 2; }
 .tile--plum .tile__arrow { background: var(--lime); color: var(--plum); }
-a.tile:hover .tile__arrow { transform: rotate(-45deg); }
-.tile--min { min-height: 220px; }
+.tile--photo .tile__arrow, .tile--gallery .tile__arrow { background: var(--lime); color: var(--plum); }
+a.tile:hover .tile__arrow { transform: rotate(45deg); }
+.tile__deco { position: absolute; right: -12%; bottom: -30%; width: 62%; opacity: .35; pointer-events: none; mask-image: radial-gradient(circle, #000 55%, transparent 72%); -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); }
+.tile--lab > *:not(.tile__deco):not(.tile__arrow) { position: relative; }
+
+/* Висоти відповідно до задуму: компактні модулі */
+.tile--discovery { background: radial-gradient(120% 120% at 100% 0%, #3d2c55 0%, var(--plum) 62%); gap: 14px; }
+.discovery__txt { display: grid; gap: 10px; justify-items: start; max-width: 46ch; }
+.discovery__txt h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.discovery__txt p { font-size: 1rem; }
+.discovery__txt .btn { margin-top: 4px; }
+.orbs { display: flex; flex-wrap: wrap; gap: 2px; margin-top: auto; }
+.tile--tour { min-height: 280px; }
+.tile--event { flex-direction: row; gap: 16px; align-items: stretch; }
+.tile--event > div { display: grid; align-content: start; gap: 4px; justify-items: start; min-width: 0; padding-right: 36px; }
+.tile--event__poster { width: 120px; flex: none; aspect-ratio: 2/3; object-fit: contain; object-position: top; border-radius: 12px; height: auto; align-self: flex-start; }
+.tile--gallery { padding: 0; background: var(--plum); color: var(--pearl); gap: 0; }
+.tile--gallery__img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 35%; }
+.tile--gallery__cap { padding: 14px var(--pad); display: flex; align-items: center; gap: 12px; }
+.tile--gallery__cap .ico { margin: 0; background: rgba(197,219,116,.16); color: var(--lime); }
+.tile--arty { flex-direction: row; align-items: center; gap: 12px; padding: 16px; }
+.tile--arty img { width: 84px; height: auto; flex: none; }
+.tile--arty p { font-size: .85rem; font-family: var(--font-display); font-style: italic; }
+.tile--admission { flex-direction: column; gap: 14px; background: radial-gradient(100% 140% at 0% 100%, #3d2c55, var(--plum)); }
+.tile--admission p { max-width: 52ch; }
+.home-bento { padding-bottom: clamp(28px, 4vw, 48px); }
+
+/* Адаптивність: смартфон — 2 колонки для m-half */
+@media (max-width: 639px) {
+  .tile { padding: 16px; border-radius: 22px; }
+  .m-half { grid-column: span 6; }
+  .m-half p { display: none; }
+  .m-half h3 { font-size: 1.15rem; }
+  .m-half .tile__arrow { width: 30px; height: 30px; top: 10px; right: 10px; }
+  .m-half .ico { width: 36px; height: 36px; }
+  .tile--tour { min-height: 220px; }
+  .tile--event__poster { width: 88px; }
+  .home-bento .bento > :nth-child(1) { order: 1; } .home-bento .bento > :nth-child(2) { order: 2; }
+  .home-bento .bento > :nth-child(4) { order: 3; } .home-bento .bento > :nth-child(3) { order: 4; }
+  .home-bento .bento > :nth-child(5) { order: 5; } .home-bento .bento > :nth-child(8) { order: 6; }
+  .home-bento .bento > :nth-child(6) { order: 7; } .home-bento .bento > :nth-child(7) { order: 8; }
+  .home-bento .bento > :nth-child(9) { order: 9; } .home-bento .bento > :nth-child(12) { order: 10; }
+  .home-bento .bento > :nth-child(10) { order: 11; } .home-bento .bento > :nth-child(11) { order: 12; }
+  .orbs { gap: 0; } .orbs .pearl { width: 15% !important; } .orbs svg { width: 100%; height: auto; }
+}
 @media (min-width: 640px) {
-  .c-6, .c-4, .c-3, .c-5, .c-7, .c-8 { grid-column: span 6; }
+  .c-2, .c-3, .c-4, .c-5 { grid-column: span 6; }
+  .c-6 { grid-column: span 6; } .c-7, .c-8, .c-9 { grid-column: span 12; }
+  .tile--discovery { flex-direction: row; justify-content: space-between; align-items: center; }
+  .orbs { width: 150px; margin-top: 0; align-self: center; }
 }
 @media (min-width: 1000px) {
-  .c-3 { grid-column: span 3; } .c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; }
+  .c-2 { grid-column: span 2; } .c-3 { grid-column: span 3; } .c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; }
   .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; } .c-9 { grid-column: span 9; }
   .r-2 { grid-row: span 2; }
+  .tile--tour { min-height: 0; }
+  .orbs { width: 200px; }
 }
-.tile__deco { position: absolute; pointer-events: none; opacity: .5; }
+@media (min-width: 1000px) and (max-width: 1199px) { .c-2 .ico + .eyebrow { display: none; } }
+
+/* Фото без обрізання облич: природні пропорції */
+.tile--natural { padding: 0; background: var(--plum); }
+.tile--natural img { width: 100%; height: auto; }
+.tile--natural .placeholder { min-height: 200px; }
+
+.tile__pearls { display: flex; gap: 0; margin-top: auto; padding-top: 10px; }
+@media (max-width: 639px) { .tile__pearls { display: none; } }
+
+.tile--split > .ico { margin-bottom: auto; }
+.tile--split { min-height: 150px; }
+@media (max-width: 639px) { .tile--split { min-height: 0; } .tile--split > .ico { margin-bottom: 6px; } }

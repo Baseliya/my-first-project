@@ -17,7 +17,7 @@ export default function Directions() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           {groups.map((g) => (
-            <div key={g.id} id={g.id} style={{ marginBottom: 56, scrollMarginTop: 100 }}>
+            <div key={g.id} id={g.id} style={{ marginBottom: 56 }}>
               <h2>{g.title}</h2>
               <div className="bento">
                 {g.items.map((d) => (

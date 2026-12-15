@@ -3,8 +3,6 @@ import { PageHero } from '../components/PageHero';
 import { Photo } from '../components/Photo';
 import { SoonBadge } from '../components/DemoNotice';
 import { media } from '../data/media';
-import { mascotAssets } from '../data/mascot';
-import { Mascot } from '../components/Mascot';
 import { useSeo } from '../hooks/useSeo';
 import type { MediaRef } from '../data/types';
 
@@ -25,13 +23,12 @@ export default function Tour() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container bento">
           {locations.map((l, i) => (
-            <article key={l.id} className={`tile ${l.media ? 'tile--photo' : 'tile--pearl'} ${i === 1 ? 'c-8 r-2' : 'c-4'}`} style={{ minHeight: i === 1 ? 520 : 260 }}>
+            <article key={l.id} className={`tile ${l.media ? 'tile--photo' : 'tile--pearl'} ${i === 1 ? 'c-6 r-2' : 'c-3'}`} style={{ minHeight: i === 1 ? 460 : 0 }}>
               {l.media ? (<><Photo media={l.media} position="center 35%" /><div className="tile__cap"><span className="eyebrow">Локація</span><h3>{l.title}</h3><p>{l.text}</p></div></>)
-                : (<><div className="tile__top"><SoonBadge /></div><h3>{l.title}</h3><p className="muted">{l.text}</p></>)}
+                : (<><SoonBadge /><h3 style={{ marginTop: 6 }}>{l.title}</h3><p className="muted">{l.text}</p></>)}
             </article>
           ))}
-          <div className="tile tile--plum c-6"><span className="eyebrow">Далі</span><h3>Відео, панорами 360° та екскурсія з Арті</h3><p>Місце для відео та панорам передбачене. Інтерактивну екскурсію з Арті заплановано — зараз вона не реалізована.</p></div>
-          <div className="tile tile--plum c-6"><Mascot asset={mascotAssets.main} say="Полетіли знайомитися зі школою!" className="mascot--inline" /></div>
+          <div className="tile tile--plum c-12"><span className="eyebrow">Далі</span><h3>Відео, панорами 360° та екскурсія з Арті</h3><p>Місце для відео та панорам передбачене. Інтерактивну екскурсію з Арті заплановано — зараз вона не реалізована.</p></div>
         </div>
         <div className="container center" style={{ marginTop: 32 }}><Link to="/admission#consultation" className="btn btn--plum">Записатися на консультацію</Link></div>
       </section>

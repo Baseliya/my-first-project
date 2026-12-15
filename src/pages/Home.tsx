@@ -6,17 +6,25 @@ import { media } from '../data/media';
 import { directions } from '../data/directions';
 import { pearls } from '../data/pearls';
 import { events } from '../data/events';
-import { mascotAssets } from '../data/mascot';
+import { mascotAssets, mascotQuote } from '../data/mascot';
 import { formatDate, formatTime, isUpcoming, sortChrono, visibleOnly, effectiveStatus, STATUS_LABEL } from '../utils/chronology';
 import { ResonanceGraphic, WaveSeparator } from '../components/ResonanceGraphic';
-import { Mascot } from '../components/Mascot';
 import { PearlOrb } from '../components/PearlOrb';
 import { Photo } from '../components/Photo';
+import { TileIcon, type IconName } from '../components/TileIcon';
 import { useSeo } from '../hooks/useSeo';
 
-const Arrow = () => <span className="tile__arrow" aria-hidden="true"><ArrowUpRight size={22} /></span>;
-function Tile({ to, cls, children, label }: { to: string; cls: string; children: ReactNode; label?: string }) {
-  return <Link to={to} className={`tile ${cls}`} aria-label={label}>{children}</Link>;
+const Arrow = () => <span className="tile__arrow" aria-hidden="true"><ArrowUpRight size={20} /></span>;
+function Tile({ to, cls, icon, eyebrow, title, children }: { to: string; cls: string; icon: IconName; eyebrow: string; title: string; children?: ReactNode }) {
+  return (
+    <Link to={to} className={`tile ${cls}`}>
+      <Arrow />
+      <TileIcon name={icon} />
+      <span className="eyebrow">{eyebrow}</span>
+      <h3>{title}</h3>
+      {children}
+    </Link>
+  );
 }
 
 export default function Home() {
@@ -34,108 +42,92 @@ export default function Home() {
         <ResonanceGraphic className="hero__art" />
         <div className="container hero__in">
           <div className="hero__text">
-            <span className="eyebrow">{site.officialName}</span>
-            <h1>{site.brand}</h1>
-            <p className="hero__slogan">{site.slogan}</p>
+            <p className="hero__school"><img src={site.logo.src} alt="" /> <span>{site.officialName}</span></p>
+            <h1>Мистецтво формує майбутнє.</h1>
+            <p className="hero__slogan">Art Shapes the Future</p>
             <p className="lead">Простір, де народжується натхнення, розкривається індивідуальність та починається творча історія кожної дитини.</p>
             <div className="hero__cta">
               <Link to="/discovery" className="btn btn--lime">Знайти свій творчий напрям</Link>
               <Link to="/tour" className="btn btn--ghost">Познайомитися зі школою</Link>
             </div>
+            <p className="hero__brand">{site.brand}</p>
           </div>
-          <Mascot asset={mascotAssets.main} say={null} className="mascot--hero" />
+          <img className="hero__arty" src={mascotAssets.main.kind === 'image' ? mascotAssets.main.src : ''} alt="Арті — маскот школи" loading="eager" />
         </div>
       </section>
       <WaveSeparator from="var(--plum)" to="var(--pearl)" />
 
-      <section className="section" style={{ paddingTop: 0 }} aria-label="ART BENTO">
+      <section className="home-bento" aria-label="ART BENTO">
         <div className="container bento">
-          {/* ART DISCOVERY */}
-          <Tile to="/discovery" cls="tile--plum c-8 r-2 tile--discovery" label="ART DISCOVERY — розпочати творчу подорож">
-            <div className="tile__top"><span className="badge badge--lime">ART DISCOVERY · 2–3 хвилини</span><Arrow /></div>
-            <div className="orbs" aria-hidden="true">{pearls.map((p) => <PearlOrb key={p.id} pearl={p} size={74} />)}</div>
-            <h2>Відкрий творчий світ своєї дитини</h2>
-            <p className="lead">Вісім запитань для дітей і батьків — і ви дізнаєтеся, який напрям може стати першим кроком. Без реєстрації.</p>
-            <span className="btn btn--lime" style={{ alignSelf: 'flex-start' }}>Розпочати творчу подорож</span>
-          </Tile>
+          {/* Ряд 1 */}
+          <Link to="/discovery" className="tile tile--plum c-8 m-full tile--discovery">
+            <Arrow />
+            <div className="discovery__txt">
+              <span className="badge badge--lime">ART DISCOVERY · 2–3 хв</span>
+              <h2>Відкрий творчий світ своєї дитини</h2>
+              <p>Вісім запитань для дітей і батьків — і ви дізнаєтеся, з якого напряму почати. Без реєстрації.</p>
+              <span className="btn btn--lime">Розпочати творчу подорож</span>
+            </div>
+            <div className="orbs" aria-hidden="true">{pearls.map((p) => <PearlOrb key={p.id} pearl={p} size={64} />)}</div>
+          </Link>
+          <Tile to="/directions#music" cls="tile--lavender c-4 m-half" icon="music" eyebrow="MUSIC" title="Музичне мистецтво"><p>Фортепіано, гітара, укулеле, баян і акордеон, сольний спів.</p><div className="tile__pearls" aria-hidden="true">{pearls.filter((p) => p.directionId !== 'visual').map((p) => <PearlOrb key={p.id} pearl={p} size={52} />)}</div></Tile>
 
-          <Tile to="/directions#music" cls="tile--lavender c-4 tile--min">
-            <div className="tile__top"><span className="eyebrow">MUSIC</span><Arrow /></div>
-            <h3>Музичне мистецтво</h3><p>Фортепіано, гітара, укулеле, баян і акордеон, сольний спів.</p>
-          </Tile>
-          <Tile to="/directions/visual-art" cls="tile--rose c-4 tile--min">
-            <div className="tile__top"><span className="eyebrow">VISUAL ART</span><Arrow /></div>
-            <h3>Образотворче мистецтво</h3><p>Створюй власний світ у кольорах.</p>
-          </Tile>
-
-          {/* ART TOUR */}
-          <Tile to="/tour" cls="tile--photo c-8" label="ART TOUR — знайомство зі школою">
-            <Photo media={media.corridorStand} position="center 40%" />
-            <div className="tile__cap"><span className="eyebrow">ART TOUR</span><h3>Простір, що надихає</h3><p>Знайомство зі школою: коридори, зали, класи та майстерні.</p></div>
-          </Tile>
-          <Tile to="/lab" cls="tile--pearl c-4 tile--lab">
-            <div className="tile__top"><span className="eyebrow">ART LAB</span><Arrow /></div>
-            <ResonanceGraphic className="tile__deco tile__deco--lab" variant="symphony" />
-            <h3>Грай. Досліджуй. Створюй</h3><p>Інтерактивна лабораторія мистецтва.</p>
-          </Tile>
-
-          {/* EVENTS */}
+          {/* Ряд 2–3 */}
+          <Link to="/tour" className="tile tile--photo c-5 r-2 m-full tile--tour" aria-label="ART TOUR — знайомство зі школою">
+            <Photo media={media.corridorStand} position="center 30%" />
+            <div className="tile__cap"><span className="eyebrow">ART TOUR</span><h3>Простір, що надихає</h3><p>Коридори, зали, класи та майстерні школи.</p></div>
+          </Link>
+          <Tile to="/directions/visual-art" cls="tile--rose c-3 m-half" icon="visual" eyebrow="VISUAL ART" title="Образотворче мистецтво"><p>Створюй власний світ у кольорах.</p></Tile>
+          <Tile to="/lab" cls="tile--pearl c-4 m-half tile--lab" icon="lab" eyebrow="ART LAB" title="Грай. Досліджуй. Створюй"><ResonanceGraphic className="tile__deco" variant="symphony" /><p>Інтерактивна лабораторія.</p></Tile>
           {pinned && (
-            <Tile to={`/events/${pinned.id}`} cls="tile--sand c-5 tile--event" label={`Подія: ${pinned.title}`}>
-              <div className="tile__top"><span className="eyebrow">ART EVENTS · закріплено</span><Arrow /></div>
-              <div className="tile--event__row">
-                <Photo media={pinned.poster} className="tile--event__poster" position="top" />
-                <div>
-                  <span className="badge">{pinnedStatus && STATUS_LABEL[pinnedStatus]}</span>
-                  <h3 style={{ marginTop: '.5em' }}>{pinned.title}</h3>
-                  <p><CalendarDays size={16} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-3px' }} /> {formatDate(pinned.eventDate)}{pinnedTime && `, ${pinnedTime}`}</p>
-                  <p className="muted">{pinned.place}</p>
-                </div>
+            <Link to={`/events/${pinned.id}`} className="tile tile--sand c-7 m-full tile--event" aria-label={`Подія: ${pinned.title}`}>
+              <Arrow />
+              <Photo media={pinned.poster} className="tile--event__poster" fallbackLabel="Афіша" />
+              <div>
+                <TileIcon name="events" />
+                <span className="eyebrow">ART EVENTS · закріплено</span>
+                <span className="badge">{pinnedStatus && STATUS_LABEL[pinnedStatus]}</span>
+                <h3 style={{ marginTop: '.4em' }}>{pinned.title}</h3>
+                <p><CalendarDays size={15} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-2px' }} /> {formatDate(pinned.eventDate)}{pinnedTime && `, ${pinnedTime}`}</p>
+                <p className="muted">{pinned.place}{upcoming.length === 0 && ' · Найближчі події з’являться в афіші.'}</p>
               </div>
-              {upcoming.length === 0 && <p className="muted" style={{ marginTop: 12, fontSize: '.85rem' }}>Найближчі події з’являться в афіші.</p>}
-            </Tile>
+            </Link>
           )}
-          <Tile to="/gallery" cls="tile--photo c-4">
-            <Photo media={media.festiveGroup} position="center 30%" />
-            <div className="tile__cap"><span className="eyebrow">ART GALLERY</span><h3>Галерея творчості</h3></div>
-          </Tile>
-          <Tile to="/success" cls="tile--lime c-3 tile--min">
-            <div className="tile__top"><span className="eyebrow">ART SUCCESS</span><Arrow /></div>
-            <h3>Досягнення</h3><p>Учнів та викладачів.</p>
-          </Tile>
 
-          <Tile to="/parents" cls="tile--lavender c-4 tile--min">
-            <div className="tile__top"><span className="eyebrow">PARENTS</span><Arrow /></div>
-            <h3>Батькам</h3><p>Навчальний рік, документи, запитання та відповіді.</p>
-          </Tile>
-          <Tile to="/arty" cls="tile--plum c-4 tile--arty">
-            <div className="tile__top"><span className="eyebrow">ARTY WORLD</span><Arrow /></div>
-            <Mascot asset={mascotAssets.main} say={null} className="mascot--tile" />
-            <h3>Арті — наш маскот</h3><p>Одеська чайка, провідник у світ творчості.</p>
-          </Tile>
-          <Tile to="/contacts" cls="tile--pearl c-4 tile--min">
-            <div className="tile__top"><span className="eyebrow">CONTACTS</span><Arrow /></div>
-            <h3>Контакти</h3><p>{site.address}</p>
-          </Tile>
+          {/* Ряд 4 */}
+          <Link to="/gallery" className="tile tile--gallery c-4 m-full" aria-label="ART GALLERY — галерея творчості">
+            <Arrow />
+            <Photo media={media.festiveGroup} className="tile--gallery__img" />
+            <div className="tile--gallery__cap"><TileIcon name="gallery" /><div><span className="eyebrow">ART GALLERY</span><h3>Галерея творчості</h3></div></div>
+          </Link>
+          <Tile to="/success" cls="tile--lime c-2 m-half tile--split" icon="success" eyebrow="ART SUCCESS" title="Досягнення" />
+          <Tile to="/parents" cls="tile--lavender c-3 m-half tile--split" icon="parents" eyebrow="PARENTS" title="Батькам"><p>Навчальний рік, документи, запитання.</p></Tile>
+          <Link to="/arty" className="tile tile--plum c-3 m-full tile--arty">
+            <Arrow />
+            <img src={mascotAssets.main.kind === 'image' ? mascotAssets.main.src : ''} alt="Арті" loading="lazy" />
+            <div><span className="eyebrow">ARTY WORLD</span><h3>Знайомтесь: Арті</h3><p>«{mascotQuote.split('.')[0]}.»</p></div>
+          </Link>
 
-          <div className="tile tile--plum c-12 tile--admission">
+          {/* Ряд 5 */}
+          <div className="tile tile--plum c-8 m-full tile--admission">
             <div>
               <span className="eyebrow">ADMISSION</span>
               <h2>Почни свою творчу історію</h2>
-              <p className="lead">П’ять простих кроків: обрати напрям, записатися на консультацію, познайомитися зі школою, дізнатися про умови та подати документи.</p>
+              <p>Обрати напрям, записатися на консультацію, познайомитися зі школою, дізнатися про умови та подати документи.</p>
             </div>
             <div className="hero__cta"><Link to="/admission#consultation" className="btn btn--lime">Записатися на консультацію</Link><Link to="/admission" className="btn btn--ghost">Як вступити</Link></div>
           </div>
+          <Tile to="/contacts" cls="tile--pearl c-4 m-half tile--wide-m tile--split" icon="contacts" eyebrow="CONTACTS" title="Контакти"><p>{site.address}</p></Tile>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section" style={{ paddingTop: 8 }}>
         <div className="container">
           <h2 className="center">Шість напрямів — шість перлин</h2>
           <div className="dir-strip">
             {directions.map((d) => {
               const p = pearls.find((x) => x.directionId === d.id)!;
-              return <Link key={d.id} to={`/directions/${d.slug}`} className="dir-chip"><PearlOrb pearl={p} size={56} /><b>{d.title}</b><span>{p.name}</span></Link>;
+              return <Link key={d.id} to={`/directions/${d.slug}`} className="dir-chip"><PearlOrb pearl={p} size={64} /><b>{d.title}</b><span>{p.name}</span></Link>;
             })}
           </div>
         </div>

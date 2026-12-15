@@ -21,6 +21,6 @@ export const pearls: Pearl[] = [
 
 export const getPearlByDirection = (id: DirectionId) => pearls.find((p) => p.directionId === id)!;
 export const explorerPearl = {
-  id: 'explorer', name: 'Перлина дослідника',
+  id: 'explorer' as string, name: 'Перлина дослідника',
   colors: ['#FFFFFF', '#DFA0BF', '#A69ABF'] as [string, string, string],
 };

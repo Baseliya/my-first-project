@@ -1,10 +1,10 @@
 /* Шапка */
 .header { position: sticky; top: 0; z-index: 100; background: rgba(40, 29, 53, .94); backdrop-filter: blur(10px); color: var(--pearl); border-bottom: 1px solid rgba(255,255,255,.08); }
-.header__in { display: flex; align-items: center; gap: 18px; min-height: var(--header-h); }
+.header__in { display: flex; align-items: center; gap: 10px; min-height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
-.brand__logo { width: 46px; height: 46px; border-radius: 50%; background: #fff; padding: 3px; object-fit: contain; }
+.brand__logo { width: 38px; height: 38px; border-radius: 50%; background: #fff; padding: 3px; object-fit: contain; }
 .brand__t { display: grid; line-height: 1.1; }
-.brand__t b { font-family: var(--font-display); font-size: 1.45rem; letter-spacing: .02em; }
+.brand__t b { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: .02em; }
 .brand__t span { font-size: .68rem; opacity: .75; letter-spacing: .04em; }
 .nav { display: none; gap: 2px; align-items: center; }
 .nav a { text-decoration: none; padding: .5em .7em; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; transition: background .2s; }
@@ -13,7 +13,7 @@
 .header__cta { display: none; white-space: nowrap; }
 .brand__t span { white-space: nowrap; }
 @media (min-width: 1180px) and (max-width: 1499px) { .brand__t span { display: none; } }
-.icon-btn { background: rgba(255,255,255,.1); border: 0; color: inherit; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.icon-btn { background: rgba(255,255,255,.1); border: 0; color: inherit; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
 .icon-btn:hover { background: rgba(255,255,255,.2); }
 .icon-btn[aria-pressed='false'] { opacity: .6; }
 @media (min-width: 1180px) { .nav { display: flex; } .header__cta { display: inline-flex; } .menu-btn { display: none; } }
@@ -23,20 +23,25 @@
 .drawer .btn { margin-top: 14px; justify-content: center; border-bottom: 0; }
 @keyframes fadein { from { opacity: 0; transform: translateY(-6px); } }
 
-/* Футер */
-.footer { background: var(--plum); color: var(--pearl); padding-block: 56px 28px; position: relative; overflow: hidden; }
-.footer__grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
-@media (min-width: 800px) { .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; } }
-.footer h3 { font-size: 1.2rem; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: .12em; opacity: .7; }
-.footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.footer a { text-decoration: none; opacity: .9; }
-.footer a:hover { color: var(--lime); opacity: 1; }
-.footer__bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: .82rem; opacity: .7; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+/* Футер: компактний */
+.footer { background: var(--plum); color: var(--pearl); padding-block: 36px 18px; position: relative; overflow: hidden; font-size: .92rem; }
+.footer .container { position: relative; }
+.footer__grid { display: grid; gap: 24px 32px; grid-template-columns: 1fr 1fr; }
+.footer__brand { grid-column: 1 / -1; }
+@media (min-width: 900px) { .footer__grid { grid-template-columns: 1.5fr 1fr 1fr 1.2fr; } .footer__brand { grid-column: auto; } }
+.footer h3 { font-size: .72rem; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: .14em; opacity: .65; margin-bottom: 10px; }
+.footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.footer a { text-decoration: none; opacity: .92; } .footer a:hover { color: var(--lime); opacity: 1; }
+.footer p { margin: 0 0 6px; }
+.footer__name { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: .02em; line-height: 1; display: block; }
+.footer__open { display: inline-flex; margin-top: 14px; padding: 8px 14px; border: 1px solid rgba(197,219,116,.5); border-radius: 999px; color: var(--lime); font-weight: 700; font-size: .85rem; }
+.footer__bottom { margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: .78rem; opacity: .7; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
 
 /* Внутрішні сторінки */
-.page-hero { background: var(--plum); color: var(--pearl); position: relative; overflow: hidden; padding-block: clamp(44px, 7vw, 96px) clamp(60px, 8vw, 110px); }
+.page-hero { background: var(--plum); color: var(--pearl); position: relative; overflow: hidden; padding-block: clamp(28px, 5vw, 72px) clamp(36px, 6vw, 80px); }
 .page-hero .lead { color: var(--on-dark-soft); }
-.page-hero__art { position: absolute; right: -6%; top: 50%; transform: translateY(-50%); width: min(60vw, 560px); opacity: .55; pointer-events: none; }
+.page-hero__art { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(46vw, 420px); opacity: .4; pointer-events: none; mask-image: radial-gradient(circle, #000 50%, transparent 72%); -webkit-mask-image: radial-gradient(circle, #000 50%, transparent 72%); }
+@media (max-width: 639px) { .page-hero__art { opacity: .2; width: 70vw; } }
 .page-hero .container { position: relative; }
 .wave-sep { display: block; width: 100%; height: clamp(30px, 5vw, 64px); margin-top: -1px; }
 .breadcrumbs { font-size: .8rem; opacity: .75; margin-bottom: 1.2em; }
@@ -44,3 +49,5 @@
 .prose { max-width: 68ch; } .prose h2 { margin-top: 1.4em; }
 .cols { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
 @media (min-width: 800px) { .cols--2 { grid-template-columns: 1fr 1fr; } .cols--3 { grid-template-columns: repeat(3, 1fr); } .cols--side { grid-template-columns: 1.6fr 1fr; } }
+.cols > *, .consult > *, .hero__in > * { min-width: 0; }
+.prose, .consult { overflow-wrap: anywhere; }

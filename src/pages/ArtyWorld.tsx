@@ -15,8 +15,8 @@ export default function ArtyWorld() {
       <PageHero eyebrow="ARTY WORLD" title="Арті — твій провідник" lead={`«${mascotQuote}»`} />
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container bento">
-          <div id="meet" className="tile tile--plum c-6 r-2"><Mascot asset={mascotAssets.main} say="Вмикай уяву! Полетіли!" className="mascot--inline" /></div>
-          <article className="tile tile--pearl c-6"><span className="eyebrow">Характер</span>
+          <div id="meet" className="tile tile--plum c-5"><Mascot asset={mascotAssets.main} say="Вмикай уяву! Полетіли!" className="mascot--inline" /></div>
+          <article className="tile tile--pearl c-7"><span className="eyebrow">Характер</span>
             <p>Одеська чайка з білим перлинним оперенням, одним фіолетовим і одним салатовим оком. Дружній, артистичний, допитливий. Фіолетовий берет «ART SPACE 16», шарфик у фіолетово-салатових кольорах і брошка зі скрипковим ключем.</p></article>
           <article className="tile tile--lavender c-6"><span className="eyebrow">Озвучка</span><p>Українська озвучка підключається у <code>data/mascot.ts</code> і ніколи не запускається автоматично.</p>{!mascotAssets.voiceGreeting && <SoonBadge />}</article>
           <figure className="tile tile--plum c-6"><img src={(mascotAssets.posesSheet as { src: string }).src} alt={(mascotAssets.posesSheet as { alt: string }).alt} loading="lazy" style={{ borderRadius: 18 }} /><figcaption className="eyebrow" style={{ marginTop: 10 }}>Бібліотека поз</figcaption></figure>

@@ -50,9 +50,9 @@ export default function DirectionPage() {
         <div className="container">
           <h2>Фотографії, відео та приклади творчості</h2>
           <div className="bento">
-            {d.photos.length ? d.photos.map((p) => <figure key={p.src} className="tile tile--photo c-4"><Photo media={p} /></figure>)
-              : <div className="c-4 tile tile--pearl tile--min"><Photo fallbackLabel="Тут будуть фотографії напряму" /></div>}
-            <div className="tile tile--pearl c-4 tile--min"><span className="eyebrow">Відео</span><p>{d.videos.length ? '' : 'Відео буде додано.'}</p><SoonBadge /></div>
+            {d.photos.length ? d.photos.map((p) => <figure key={p.src} className="tile tile--natural c-4"><Photo media={p} /></figure>)
+              : <div className="c-4 tile tile--natural"><Photo kind={d.group === 'music' ? 'music' : 'art'} fallbackLabel="Тут будуть фотографії напряму" /></div>}
+            <div className="tile tile--pearl c-4 tile--min"><span className="eyebrow">Відео</span><p>Відео буде додано.</p><SoonBadge /></div>
             <div className="tile tile--pearl c-4 tile--min"><span className="eyebrow">Приклади творчості</span><p>{d.examples.length ? '' : 'Роботи й виступи учнів будуть додані.'}</p><SoonBadge /></div>
           </div>
         </div>

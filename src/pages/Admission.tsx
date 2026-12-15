@@ -27,7 +27,7 @@ export default function Admission() {
             <li key={s.t} className="tile tile--pearl"><span className="steps__n">{i + 1}</span><h3>{s.t}</h3><p className="muted">{s.d}</p>
               {s.to.startsWith('#') ? <Link to={`/admission${s.to}`}>Перейти до форми</Link> : <Link to={s.to}>Відкрити</Link>}</li>))}
           </ol>
-          <div id="consultation" className="tile tile--plum consult" style={{ scrollMarginTop: 100 }}>
+          <div id="consultation" className="tile tile--plum consult">
             <div>
               <span className="eyebrow">Консультація</span><h2>Записатися на консультацію</h2>
               <p className="lead">Педагоги допоможуть обрати напрям і відповідять на запитання про вступ.</p>
