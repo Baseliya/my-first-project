@@ -52,7 +52,7 @@ npm run test:logic   # перевірка логіки ART DISCOVERY та хро
 
 ## Маскот Арті
 
-Лише затверджені зображення (`public/images/mascot/`). Основне фото — JPG на чорному тлі, тому на темних блоках застосовано `mix-blend-mode: screen`; для ідеального вигляду на світлих блоках надайте PNG/WebP з прозорістю та замініть `src` у `mascot.ts`. Компонент `<Mascot />` підтримує image (PNG/WebP/SVG), video (MP4/WebM), audio (MP3); звук і відео ніколи не запускаються автоматично.
+Лише затверджені зображення (`public/images/mascot/`). Основне зображення — WebP з прозорим тлом (`public/images/mascot/arty-main.webp`), працює на будь-яких блоках. Компонент `<Mascot />` підтримує image (PNG/WebP/SVG), video (MP4/WebM), audio (MP3); звук і відео ніколи не запускаються автоматично.
 
 ## Анімація та доступність
 

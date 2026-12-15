@@ -12,8 +12,8 @@ export type MascotAsset =
 export const mascotQuote = 'Вітаю у світі мистецтва! Я — Арті, твій провідник у світ творчості. Вмикай уяву! Полетіли!';
 
 export const mascotAssets = {
-  // Затверджене зображення. JPG на чорному тлі: на темних блоках використовується blend «screen».
-  main: { kind: 'image', src: '/images/mascot/arty-main.webp', alt: 'Арті — одеська чайка у фіолетовому береті ART SPACE 16 вітає крилом', blend: 'screen' } as MascotAsset,
+  // Затверджене зображення з прозорим тлом (WebP з альфа-каналом).
+  main: { kind: 'image', src: '/images/mascot/arty-main.webp', alt: 'Арті — одеська чайка у фіолетовому береті ART SPACE 16 вітає крилом'} as MascotAsset,
   posesSheet: { kind: 'image', src: '/images/mascot/arty-poses-sheet.webp', alt: 'Бібліотека поз Арті: вітає крилом, тримає перлину, показує напрямок, слухає музику, малює, замислюється, радіє успіху, підбадьорює, летить, тримає диплом' } as MascotAsset,
   emotionsSheet: { kind: 'image', src: '/images/mascot/arty-emotions-sheet.webp', alt: 'Емоції Арті: радість, здивування, допитливість, роздуми, захоплення, підбадьорення' } as MascotAsset,
   // Приклади майбутніх підключень (залиште null, поки файлів немає):
