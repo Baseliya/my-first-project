@@ -7,21 +7,38 @@
 code { background: rgba(40,29,53,.08); padding: .1em .4em; border-radius: 6px; font-size: .88em; }
 .tile--plum code { background: rgba(255,255,255,.14); }
 
-/* HERO */
-.hero { background: var(--plum); color: var(--pearl); position: relative; overflow: hidden; padding-block: clamp(24px, 5vw, 64px) clamp(8px, 2vw, 24px); }
-.hero__art { position: absolute; width: min(100%, 640px); right: 0; top: 50%; transform: translateY(-50%); opacity: .55; pointer-events: none; mask-image: radial-gradient(circle, #000 52%, transparent 71%); -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
-.hero__in { position: relative; display: grid; gap: 12px; align-items: center; grid-template-columns: 1fr auto; }
-.hero__text { grid-column: 1 / -1; }
-.hero__arty { grid-column: 2; grid-row: 1; width: clamp(96px, 26vw, 120px); height: auto; align-self: start; animation: float 6s ease-in-out infinite; }
-.hero__school { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .9; grid-column: 1; }
+/* HERO: фото школи (зліва) → градієнт у #281D35 → текст (справа); Арті стоїть на «підлозі» в правому нижньому куті */
+.hero { --ph: clamp(210px, 60vw, 400px); --aw: clamp(64px, 17vw, 84px); background: var(--plum); color: var(--pearl); position: relative; overflow: hidden; isolation: isolate; padding-block: 0 clamp(28px, 6vw, 40px); }
+.hero__photo { position: relative; height: var(--ph); z-index: 0; pointer-events: none; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 0% 55%; display: block; }
+.hero__photo::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(to top, #281D35 0%, rgba(40,29,53,.92) 9%, rgba(40,29,53,.62) 22%, rgba(40,29,53,.28) 38%, rgba(40,29,53,0) 56%),
+  linear-gradient(to bottom, rgba(40,29,53,.55) 0%, rgba(40,29,53,0) 18%),
+  linear-gradient(to right, rgba(40,29,53,0) 70%, rgba(40,29,53,.6) 90%, #281D35 100%); }
+.hero__floor { display: none; }
+.hero__art { position: absolute; width: min(100%, 640px); right: 0; top: 50%; transform: translateY(-50%); opacity: .4; pointer-events: none; z-index: 0; mask-image: radial-gradient(circle, #000 52%, transparent 71%); -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+.hero__in { position: relative; z-index: 1; margin-top: 10px; }
+.hero__text { max-width: 40rem; }
+.hero__arty { position: absolute; z-index: 2; right: clamp(10px, 4vw, 28px); top: calc(var(--ph) - var(--aw) * .92 - 4px); width: var(--aw); pointer-events: none; }
+.hero__arty img { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
+.hero__arty::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -3px; height: 9px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.42), rgba(0,0,0,0) 70%); }
+.hero__school { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .9; }
 .hero__school img { width: 40px; height: 40px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; flex: none; }
-@media (max-width: 899px) { .hero__in { display: block; } .hero__arty { position: absolute; right: 0; top: -4px; } .hero__school { max-width: calc(100% - 110px); } }
 @media (min-width: 900px) {
-  .hero { padding-block: clamp(40px, 5vw, 72px); }
-  .hero__in { grid-template-columns: 1.4fr 1fr; gap: 32px; }
-  .hero__text { grid-column: 1; grid-row: 1; }
-  .hero__arty { grid-column: 2; grid-row: 1; width: min(320px, 100%); justify-self: center; align-self: center; }
+  .hero { --aw: clamp(150px, 12.5vw, 188px); min-height: clamp(560px, 76vh, 720px); display: flex; align-items: center; padding-block: clamp(48px, 6vw, 80px) clamp(150px, 15vw, 200px); }
+  .hero__photo { position: absolute; inset: 0 auto 0 0; height: auto; width: min(52%, 820px); }
+  .hero__photo img { object-position: 0% 50%; }
+  .hero__photo::after { background:
+    linear-gradient(to right, rgba(40,29,53,0) 0%, rgba(40,29,53,0) 34%, rgba(40,29,53,.14) 46%, rgba(40,29,53,.38) 58%, rgba(40,29,53,.68) 70%, rgba(40,29,53,.9) 84%, #281D35 98%),
+    linear-gradient(to top, #281D35 0%, rgba(40,29,53,.92) 8%, rgba(40,29,53,.6) 18%, rgba(40,29,53,.25) 30%, rgba(40,29,53,0) 44%),
+    linear-gradient(to bottom, rgba(40,29,53,.5) 0%, rgba(40,29,53,0) 14%); }
+  .hero__floor { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(110px, 16%, 160px); z-index: 0; pointer-events: none; background: linear-gradient(to top, rgba(201,184,166,.16), rgba(201,184,166,.06) 55%, rgba(201,184,166,0)); }
+  .hero__in { margin-top: 0; width: 100%; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+  .hero__text { grid-column: 2; }
+  .hero__arty { top: auto; bottom: 10px; right: clamp(20px, 5vw, 80px); }
+  .hero__arty::after { bottom: -4px; height: 12px; }
 }
+@media (min-width: 900px) and (max-width: 1100px) { .hero__photo { width: 48%; } .hero__in { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); } }
 .hero h1 { letter-spacing: -0.005em; margin-bottom: .15em; max-width: 14ch; }
 @media (min-width: 900px) { .hero h1 { max-width: 16ch; } }
 .hero__slogan { font-family: var(--font-display); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 2rem); color: var(--rose); margin: 0 0 .5em; }

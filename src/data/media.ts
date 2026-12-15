@@ -3,6 +3,12 @@ import type { MediaRef } from './types';
 
 // Реєстр зображень. Щоб замінити фото — підставте інший файл з public/images або URL.
 export const media = {
+  /** Оригінальне фото коридору (без обробки ШІ) для головного екрана. */
+  corridorHero: {
+    src: asset('/images/school/corridor-hero.webp'),
+    alt: 'Коридор Одеської школи мистецтв №16: настінний стенд із нотним станом і салатові дивани',
+    consentConfirmed: true,
+  } as MediaRef,
   corridorStand: {
     src: asset('/images/school/corridor-music-stand.webp'),
     alt: 'Коридор школи: настінний стенд із нотним станом та світло-зелені дивани',

@@ -39,6 +39,8 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <div className="hero__photo"><img src={media.corridorHero.src} alt={media.corridorHero.alt} width="1280" height="1185" fetchPriority="high" /></div>
+        <div className="hero__floor" aria-hidden="true" />
         <ResonanceGraphic className="hero__art" />
         <div className="container hero__in">
           <div className="hero__text">
@@ -52,8 +54,8 @@ export default function Home() {
             </div>
             <p className="hero__brand">{site.brand}</p>
           </div>
-          <img className="hero__arty" src={mascotAssets.main.kind === 'image' ? mascotAssets.main.src : ''} alt="Арті — маскот школи" loading="eager" />
         </div>
+        <div className="hero__arty"><img src={mascotAssets.main.kind === 'image' ? mascotAssets.main.src : ''} alt="Арті — маскот школи" loading="eager" /></div>
       </section>
       <WaveSeparator from="var(--plum)" to="var(--pearl)" />
 
