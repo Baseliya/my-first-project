@@ -52,9 +52,15 @@ export default function Home() {
               <Link to="/discovery" className="btn btn--lime">Знайти свій творчий напрям</Link>
               <Link to="/tour" className="btn btn--ghost">Познайомитися зі школою</Link>
             </div>
+            <nav className="hero__dirs" aria-label="Напрями навчання"><span>Напрями:</span>{directions.map((d) => <Link key={d.id} to={`/directions/${d.slug}`}>{d.title}</Link>)}</nav>
             <p className="hero__brand">{site.brand}</p>
           </div>
         </div>
+        <Link to="/discovery" className="hero__pearls" aria-label="ART DISCOVERY: пройти тест і знайти свою перлину мистецтва">
+          <span className="eyebrow">ART DISCOVERY</span>
+          <b>8 запитань — і ви знайдете свою перлину мистецтва <ArrowUpRight size={18} aria-hidden="true" /></b>
+          <span className="hero__orbs" aria-hidden="true">{pearls.map((p) => <PearlOrb key={p.id} pearl={p} size={32} />)}</span>
+        </Link>
         <div className="hero__arty"><img src={mascotAssets.main.kind === 'image' ? mascotAssets.main.src : ''} alt="Арті — маскот школи" loading="eager" /></div>
       </section>
       <WaveSeparator from="#E8E8D6" to="var(--pearl)" />
