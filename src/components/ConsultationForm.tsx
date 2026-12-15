@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { directions } from '../data/directions';
 import { site } from '../data/site';
 import { DemoNotice } from './DemoNotice';
+import { buildLeadPayload } from '../utils/leads';
 
 interface Values { parent: string; age: string; direction: string; phone: string; message: string; consent: boolean }
 type Errors = Partial<Record<keyof Values, string>>;
@@ -21,7 +22,8 @@ export function validate(v: Values): Errors {
  * Форма консультації. Поки site.consultationBackendEnabled = false — лише ДЕМО:
  * дані нікуди не надсилаються і не зберігаються. Підключення сервера — див. README.
  */
-export function ConsultationForm({ initialDirection = '' }: { initialDirection?: string }) {
+export function ConsultationForm({ initialDirection = '', recommended = '' }: { initialDirection?: string; recommended?: string }) {
+  const [share, setShare] = useState(false);
   const [v, setV] = useState<Values>({ parent: '', age: '', direction: initialDirection, phone: '', message: '', consent: false });
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState(false);
@@ -32,7 +34,10 @@ export function ConsultationForm({ initialDirection = '' }: { initialDirection?:
     const e = validate(v);
     setErrors(e);
     if (Object.keys(e).length) { document.getElementById(`f-${Object.keys(e)[0]}`)?.focus(); return; }
-    // TODO(backend): тут має бути запит до API школи. Зараз — тільки демо-режим.
+    // Контракт майбутнього API (POST /api/v1/leads). Рекомендація ART DISCOVERY додається ЛИШЕ зі згодою.
+    // TODO(backend): надіслати payload на сервер; успіх показувати тільки після підтвердження збереження (HTTP 201 + id).
+    const payload = buildLeadPayload({ parent: v.parent, phone: v.phone, age: v.age, direction: v.direction, message: v.message, consent: v.consent, shareDiscovery: share, recommended });
+    void payload; // у демо-режимі відкидається, нікуди не передається
     setDone(true);
     setV({ parent: '', age: '', direction: '', phone: '', message: '', consent: false });
   };
@@ -64,6 +69,10 @@ export function ConsultationForm({ initialDirection = '' }: { initialDirection?:
         <textarea id="f-message" rows={3} value={v.message} onChange={(e) => set('message', e.target.value)} /></div>
       <div className="field field--check">
         <label><input id="f-consent" type="checkbox" checked={v.consent} onChange={(e) => set('consent', e.target.checked)} {...aria('consent')} /> <span>Даю згоду на обробку персональних даних *</span></label>{err('consent')}</div>
+      {recommended && (
+        <div className="field field--check"><label><input id="f-share" type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} /> <span>Додатково передати школі рекомендований напрям за підсумками ART DISCOVERY (необов’язково)</span></label>
+          <small className="muted">Без цієї згоди результат тесту не передається: тест працює лише у вашому браузері.</small></div>
+      )}
       <button className="btn btn--lime" type="submit">Записатися на консультацію</button>
     </form>
   );

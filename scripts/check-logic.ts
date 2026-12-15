@@ -64,4 +64,17 @@ assert.ok(validateReceipt({ name: 'a.exe', type: 'application/x-msdownload', siz
 assert.ok(validateReceipt({ name: 'a.pdf', type: 'application/pdf', size: 20_000_000 }));
 assert.equal(validateReceipt({ name: 'a.JPG', type: 'image/jpeg', size: 1000 }), null);
 assert.ok(can('accountant', 'confirm') && !can('director', 'confirm') && !can('teacher', 'receipts') && !can('admin', 'receipts') && !can('deputy', 'receipts'));
+
+import { buildLeadPayload, funnel, isOverdueContact, isOverdueTask, conversion } from '../src/utils/leads';
+import { initialLeads as demoLeads, initialTasks as demoTasks } from '../src/data/crm16/demo';
+import { STATUSES } from '../src/data/crm16/types';
+const lf = { parent: 'Демо', phone: '+380000000000', age: '9', direction: 'piano', message: '', consent: true, shareDiscovery: false, recommended: 'violin' };
+assert.equal(buildLeadPayload({ ...lf, consent: false }), null);                       // без згоди нічого не формується
+assert.equal(buildLeadPayload(lf)!.recommendedDirection, undefined);                    // рекомендація — лише зі згодою
+assert.equal(buildLeadPayload({ ...lf, shareDiscovery: true })!.recommendedDirection, 'violin');
+assert.equal(buildLeadPayload({ ...lf, shareDiscovery: true, recommended: '' })!.consentShareDiscovery, false);
+assert.equal(STATUSES.length, 11);
+assert.equal(funnel(demoLeads).reduce((s, x) => s + x.count, 0), demoLeads.length);
+assert.ok(demoTasks.some((t) => isOverdueTask(t)));
+assert.ok(conversion(demoLeads) >= 0 && typeof isOverdueContact === 'function');
 console.log('Усі перевірки логіки пройдено ✓');

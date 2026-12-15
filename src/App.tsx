@@ -22,6 +22,7 @@ const Lazy = {
   Transparency: lazy(() => import('./pages/Transparency')),
   Cabinet: lazy(() => import('./pages/Cabinet')),
   Payment: lazy(() => import('./pages/Payment')),
+  Crm: lazy(() => import('./pages/Crm')),
   NotFound: lazy(() => import('./pages/NotFound')),
 };
 
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="transparency" element={<Lazy.Transparency />} />
           <Route path="cabinet" element={<Lazy.Cabinet />} />
           <Route path="payment" element={<Lazy.Payment />} />
+          <Route path="crm" element={<Lazy.Crm />} />
           <Route path="*" element={<Lazy.NotFound />} />
         </Route>
       </Routes>

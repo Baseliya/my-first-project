@@ -45,3 +45,16 @@
 .qitem .chip { white-space: normal; }
 .stack .tablewrap { max-width: calc(100vw - 2 * clamp(16px, 3vw, 40px)); }
 .filters input { padding: 9px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font: inherit; min-height: 42px; }
+
+/* ART CRM 16 */
+.kanban { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; max-width: 100%; scroll-snap-type: x proximity; }
+.kcol { flex: 0 0 240px; background: #ebe3d7; border-radius: 18px; padding: 10px; display: grid; gap: 8px; align-content: start; scroll-snap-align: start; min-height: 120px; }
+.kcol h4 { font-family: var(--font-ui); font-size: .8rem; margin: 2px 0; display: flex; justify-content: space-between; gap: 6px; }
+.kcard { background: #fff; border-radius: 14px; padding: 10px; display: grid; gap: 4px; box-shadow: var(--shadow-s); cursor: grab; font-size: .85rem; } .kcard select { font: inherit; font-size: .75rem; padding: 4px; border-radius: 8px; border: 1px solid var(--line); max-width: 100%; }
+.overdue { color: #b3261e; font-weight: 700; }
+.funnel { display: grid; gap: 6px; width: 100%; } .funnel__r { display: grid; grid-template-columns: minmax(110px, 190px) 1fr 24px; gap: 8px; align-items: center; font-size: .82rem; }
+.funnel__bar { background: var(--pearl); border-radius: 99px; height: 12px; overflow: hidden; } .funnel__bar i { display: block; height: 100%; border-radius: 99px; min-width: 3px; }
+.check { display: inline-flex; gap: 8px; align-items: flex-start; } .check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--plum); }
+.cols > .tile { grid-column: auto; }
+.bento > .kpis { grid-column: span 12; }
+@media (max-width: 639px) { .funnel__r { grid-template-columns: 1fr 24px; } .funnel__bar { grid-column: 1 / -1; order: 3; } }

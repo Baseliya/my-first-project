@@ -18,6 +18,7 @@ import './styles/components.css';
 import App from './App';
 import { MotionProvider } from './hooks/useMotion';
 import { CrmProvider } from './crm/CrmContext';
+import { Crm16Provider } from './crm16/Crm16Context';
 import './styles/crm.css';
 
 // VITE_MEMORY_ROUTER=1 — для вбудованого перегляду (Artifact), де адресний рядок недоступний.
@@ -27,7 +28,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Router>
       <MotionProvider>
-        <CrmProvider><App /></CrmProvider>
+        <CrmProvider><Crm16Provider><App /></Crm16Provider></CrmProvider>
       </MotionProvider>
     </Router>
   </StrictMode>,

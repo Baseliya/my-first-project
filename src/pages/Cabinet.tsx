@@ -72,7 +72,7 @@ export default function Cabinet() {
               </div>
             </>
           )}
-          <p className="muted" style={{ marginTop: 24 }}>Дивіться також: <Link to="/payment">ART PAYMENT — закритий модуль обліку (демо)</Link>.</p>
+          <p className="muted" style={{ marginTop: 24 }}>Дивіться також: <Link to="/payment">ART PAYMENT — закритий модуль обліку (демо)</Link> · <Link to="/crm">ART CRM 16 — заявки та вступ (демо)</Link>.</p>
         </div>
       </section>
     </>

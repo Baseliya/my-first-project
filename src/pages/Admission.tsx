@@ -33,7 +33,7 @@ export default function Admission() {
               <p className="lead">Педагоги допоможуть обрати напрям і відповідять на запитання про вступ.</p>
               {picked && <p className="badge badge--lime">Напрям з ART DISCOVERY: {picked.title}</p>}
             </div>
-            <div className="consult__form"><ConsultationForm key={valid} initialDirection={valid} /></div>
+            <div className="consult__form"><ConsultationForm key={valid} initialDirection={valid} recommended={valid} /></div>
           </div>
         </div>
       </section>
