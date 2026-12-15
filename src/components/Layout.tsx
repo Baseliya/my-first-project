@@ -22,9 +22,6 @@ function Header() {
           <img className="brand__logo" src={site.logo.src} alt="" />
           <span className="brand__t"><b>{site.brand}</b><span>Одеська школа мистецтв №16</span></span>
         </Link>
-        <nav className="nav" aria-label="Головна навігація">
-          {navItems.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'}>{n.label}</NavLink>)}
-        </nav>
         <button className="icon-btn" onClick={toggle} aria-pressed={enabled} aria-label={enabled ? 'Вимкнути анімацію' : 'Увімкнути анімацію'} title="Анімація">
           <Waves size={20} />
         </button>
