@@ -1,3 +1,4 @@
+import { asset } from '../utils/asset';
 // Загальні налаштування, контакти, навігація. Єдине місце для зміни контактів.
 export const site = {
   brand: 'ART SPACE 16',
@@ -9,7 +10,7 @@ export const site = {
   academicYearStart: { month: 9, day: 1 },
   /** Поки false — форма консультації працює лише в демонстраційному режимі. */
   consultationBackendEnabled: false,
-  logo: { src: '/images/brand/logo-oshm16.jpg', alt: 'Логотип Одеської школи мистецтв №16' },
+  logo: { src: asset('/images/brand/logo-oshm16.jpg'), alt: 'Логотип Одеської школи мистецтв №16' },
 };
 
 // Підтверджені дані — лише ті, що надані в ТЗ. null = ще не підтверджено.

@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter } from 'react-router-dom';
 import '@fontsource/cormorant-garamond/cyrillic-500.css';
 import '@fontsource/cormorant-garamond/cyrillic-600.css';
 import '@fontsource/cormorant-garamond/latin-600.css';
@@ -18,12 +18,15 @@ import './styles/components.css';
 import App from './App';
 import { MotionProvider } from './hooks/useMotion';
 
+// VITE_MEMORY_ROUTER=1 — для вбудованого перегляду (Artifact), де адресний рядок недоступний.
+const Router = import.meta.env.VITE_MEMORY_ROUTER ? MemoryRouter : BrowserRouter;
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <Router>
       <MotionProvider>
         <App />
       </MotionProvider>
-    </BrowserRouter>
+    </Router>
   </StrictMode>,
 );

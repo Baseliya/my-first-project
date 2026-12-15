@@ -22,7 +22,7 @@ export default function EventPage() {
   const share = async () => {
     const url = window.location.href;
     if (navigator.share) { try { await navigator.share({ title: e.title, url }); return; } catch { /* скасовано */ } }
-    try { await navigator.clipboard.writeText(url); setCopied(true); } catch { window.prompt('Скопіюйте посилання:', url); }
+    try { await navigator.clipboard.writeText(url); setCopied(true); } catch { setCopied(false); }
   };
   return (
     <>

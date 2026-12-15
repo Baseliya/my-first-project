@@ -25,7 +25,7 @@ export default function Admission() {
         <div className="container">
           <ol className="steps">{steps.map((s, i) => (
             <li key={s.t} className="tile tile--pearl"><span className="steps__n">{i + 1}</span><h3>{s.t}</h3><p className="muted">{s.d}</p>
-              {s.to.startsWith('#') ? <a href={s.to}>Перейти до форми</a> : <Link to={s.to}>Відкрити</Link>}</li>))}
+              {s.to.startsWith('#') ? <Link to={`/admission${s.to}`}>Перейти до форми</Link> : <Link to={s.to}>Відкрити</Link>}</li>))}
           </ol>
           <div id="consultation" className="tile tile--plum consult" style={{ scrollMarginTop: 100 }}>
             <div>
