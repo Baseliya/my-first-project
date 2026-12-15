@@ -75,3 +75,7 @@ npm run test:logic   # перевірка логіки ART DISCOVERY та хро
 ## Архітектура для розвитку
 
 `components/` (UI), `pages/` (маршрути, lazy-load), `data/` (весь контент і налаштування — готові для заміни на CMS/API), `utils/` (чиста логіка без React), `hooks/`, `styles/` (токени → база → макет → bento → компоненти). Для CMS/ART ADMIN замініть імпорти з `data/*` на запити до API, зберігши типи з `data/types.ts`.
+
+## ART CRM 16: ART PARENTS і ART PAYMENT (демо)
+
+Маршрути `/cabinet` (кабінет батьків) і `/payment` (закритий облік оплати) — **демонстраційні прототипи з умовними даними**: вхід імітується вибором ролі, стан живе лише в пам'яті сторінки, файли нікуди не завантажуються. Кнопка «Особистий кабінет» є в розділі «Батькам». Архітектура, ролі й чекліст активації — `docs/ART-CRM-16-architecture.md`. Код: `src/data/crm/*`, `src/utils/payments.ts`, `src/components/crm/*`, `src/crm/CrmContext.tsx`.

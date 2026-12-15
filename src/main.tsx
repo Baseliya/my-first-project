@@ -17,6 +17,8 @@ import './styles/bento.css';
 import './styles/components.css';
 import App from './App';
 import { MotionProvider } from './hooks/useMotion';
+import { CrmProvider } from './crm/CrmContext';
+import './styles/crm.css';
 
 // VITE_MEMORY_ROUTER=1 — для вбудованого перегляду (Artifact), де адресний рядок недоступний.
 const Router = import.meta.env.VITE_MEMORY_ROUTER ? MemoryRouter : BrowserRouter;
@@ -25,7 +27,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Router>
       <MotionProvider>
-        <App />
+        <CrmProvider><App /></CrmProvider>
       </MotionProvider>
     </Router>
   </StrictMode>,

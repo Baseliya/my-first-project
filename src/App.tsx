@@ -20,6 +20,8 @@ const Lazy = {
   Contacts: lazy(() => import('./pages/Contacts')),
   Arty: lazy(() => import('./pages/ArtyWorld')),
   Transparency: lazy(() => import('./pages/Transparency')),
+  Cabinet: lazy(() => import('./pages/Cabinet')),
+  Payment: lazy(() => import('./pages/Payment')),
   NotFound: lazy(() => import('./pages/NotFound')),
 };
 
@@ -45,6 +47,8 @@ export default function App() {
           <Route path="contacts" element={<Lazy.Contacts />} />
           <Route path="arty" element={<Lazy.Arty />} />
           <Route path="transparency" element={<Lazy.Transparency />} />
+          <Route path="cabinet" element={<Lazy.Cabinet />} />
+          <Route path="payment" element={<Lazy.Payment />} />
           <Route path="*" element={<Lazy.NotFound />} />
         </Route>
       </Routes>

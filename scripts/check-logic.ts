@@ -39,4 +39,29 @@ assert.deepEqual(sortChrono(list).map((e) => e.id), ['dec', 'nov', 'old', 'nodat
 assert.equal(academicYearOf('2026-12-04'), '2026–2027'); assert.equal(academicYearOf('2027-05-29'), '2026–2027'); assert.equal(academicYearOf('2024-08-31'), '2023–2024');
 assert.equal(effectiveStatus(list[1], '2026-12-15'), 'held'); assert.equal(effectiveStatus(list[1], '2026-12-04'), 'planned');
 assert.deepEqual(filterChrono(list, { year: 2026, month: 11 }).map((e) => e.id), ['nov']);
+
+// ART PAYMENT
+import { students, initialPayments } from '../src/data/crm/demo';
+import { monthStatus, findDuplicates, validateReceipt } from '../src/utils/payments';
+import { can } from '../src/data/crm/roles';
+const NOW = '2026-12';
+const st = (n: number) => students[n - 1];
+assert.equal(monthStatus(st(1), '2026-09', initialPayments, NOW), 'confirmed');
+assert.equal(monthStatus(st(1), '2026-11', initialPayments, NOW), 'confirmed');   // оплата за кілька місяців
+assert.equal(monthStatus(st(1), '2026-12', initialPayments, NOW), 'received');    // квитанція ≠ підтвердження
+assert.equal(monthStatus(st(2), '2026-10', initialPayments, NOW), 'partial');
+assert.equal(monthStatus(st(2), '2026-11', initialPayments, NOW), 'needs_clarification');
+assert.equal(monthStatus(st(3), '2026-09', initialPayments, NOW), 'overpaid');
+assert.equal(monthStatus(st(3), '2026-10', initialPayments, NOW), 'pending');
+assert.equal(monthStatus(st(4), '2026-09', initialPayments, NOW), 'not_confirmed');
+assert.equal(monthStatus(st(4), '2026-10', initialPayments, NOW), 'no_receipt');
+assert.equal(monthStatus(st(5), '2026-09', initialPayments, NOW), 'benefit');
+assert.equal(monthStatus(st(6), '2026-09', initialPayments, NOW), 'exempt');
+assert.equal(monthStatus(st(7), '2026-11', initialPayments, NOW), 'confirmed');   // перерахунок −100
+assert.equal(monthStatus(st(1), '2027-01', initialPayments, NOW), null);          // ще не нараховано
+assert.ok(findDuplicates(initialPayments).has('pay-8') && findDuplicates(initialPayments).has('pay-9'));
+assert.ok(validateReceipt({ name: 'a.exe', type: 'application/x-msdownload', size: 10 }));
+assert.ok(validateReceipt({ name: 'a.pdf', type: 'application/pdf', size: 20_000_000 }));
+assert.equal(validateReceipt({ name: 'a.JPG', type: 'image/jpeg', size: 1000 }), null);
+assert.ok(can('accountant', 'confirm') && !can('director', 'confirm') && !can('teacher', 'receipts') && !can('admin', 'receipts') && !can('deputy', 'receipts'));
 console.log('Усі перевірки логіки пройдено ✓');

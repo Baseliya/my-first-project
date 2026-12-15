@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Lock } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { Faq } from '../components/Faq';
 import { SoonBadge } from '../components/DemoNotice';
@@ -12,7 +13,9 @@ export default function Parents() {
   const year = academicYears.find((y) => y.id === currentYear)!;
   return (
     <>
-      <PageHero eyebrow="PARENTS" title="Батькам" lead="Практична інформація про навчальний рік, документи та вступ." />
+      <PageHero eyebrow="PARENTS" title="Батькам" lead="Практична інформація про навчальний рік, документи та вступ.">
+        <div className="hero__cta" style={{ marginTop: 16 }}><Link to="/cabinet" className="btn btn--lime"><Lock size={16} /> Особистий кабінет</Link><span className="badge badge--demo" style={{ alignSelf: 'center' }}>Демо-прототип</span></div>
+      </PageHero>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="bento">
