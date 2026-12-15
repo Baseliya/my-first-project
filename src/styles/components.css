@@ -7,44 +7,52 @@
 code { background: rgba(40,29,53,.08); padding: .1em .4em; border-radius: 6px; font-size: .88em; }
 .tile--plum code { background: rgba(255,255,255,.14); }
 
-/* HERO: фото школи (зліва) → градієнт у #281D35 → текст (справа); Арті стоїть на «підлозі» в правому нижньому куті */
-.hero { --ph: clamp(210px, 60vw, 400px); --aw: clamp(64px, 17vw, 84px); background: var(--plum); color: var(--pearl); position: relative; overflow: hidden; isolation: isolate; padding-block: 0 clamp(28px, 6vw, 40px); }
-.hero__photo { position: relative; height: var(--ph); z-index: 0; pointer-events: none; }
+/* HERO · Pearl Symphony: фото школи (зліва) → перламутровий градієнт (#F6F1EA #F3DFE8 #E3DBEF #DFEAC0) → текст #281D35; Арті на «підлозі» */
+.hero { --ph: clamp(210px, 60vw, 400px); --aw: clamp(64px, 17vw, 84px); --pearl-bottom: #E8E8D6;
+  color: var(--plum); position: relative; overflow: hidden; isolation: isolate; padding-block: 0 clamp(28px, 6vw, 40px);
+  background:
+    linear-gradient(to top, var(--pearl-bottom) 0, rgba(232,232,214,0) 36px),
+    radial-gradient(ellipse 60% 55% at 92% 8%, rgba(243,223,232,.95), rgba(243,223,232,0) 70%),
+    radial-gradient(ellipse 55% 60% at 62% 48%, rgba(227,219,239,.85), rgba(227,219,239,0) 72%),
+    radial-gradient(ellipse 70% 50% at 78% 100%, rgba(223,234,192,.95), rgba(223,234,192,0) 70%),
+    radial-gradient(ellipse 50% 45% at 18% 100%, rgba(227,219,239,.8), rgba(227,219,239,0) 70%),
+    linear-gradient(120deg, #F6F1EA 0%, #F3DFE8 38%, #E3DBEF 68%, #DFEAC0 100%); }
+.hero__photo { position: relative; height: var(--ph); z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, rgba(0,0,0,.6) 72%, rgba(0,0,0,.22) 88%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 52%, rgba(0,0,0,.6) 72%, rgba(0,0,0,.22) 88%, transparent 100%); }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 0% 55%; display: block; }
-.hero__photo::after { content: ""; position: absolute; inset: 0; background:
-  linear-gradient(to top, #281D35 0%, rgba(40,29,53,.92) 9%, rgba(40,29,53,.62) 22%, rgba(40,29,53,.28) 38%, rgba(40,29,53,0) 56%),
-  linear-gradient(to bottom, rgba(40,29,53,.55) 0%, rgba(40,29,53,0) 18%),
-  linear-gradient(to right, rgba(40,29,53,0) 70%, rgba(40,29,53,.6) 90%, #281D35 100%); }
+.hero__photo::after { content: none; }
 .hero__floor { display: none; }
-.hero__art { position: absolute; width: min(100%, 640px); right: 0; top: 50%; transform: translateY(-50%); opacity: .4; pointer-events: none; z-index: 0; mask-image: radial-gradient(circle, #000 52%, transparent 71%); -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+.hero__art { position: absolute; width: min(150%, 1200px); left: 50%; bottom: -62%; transform: translateX(-50%); opacity: .85; pointer-events: none; z-index: 0; mask-image: radial-gradient(ellipse at center, #000 38%, transparent 72%); -webkit-mask-image: radial-gradient(ellipse at center, #000 38%, transparent 72%); }
+.hero__art .resonance__line { stroke-width: .9; }
 .hero__in { position: relative; z-index: 1; margin-top: 10px; }
 .hero__text { max-width: 40rem; }
 .hero__arty { position: absolute; z-index: 2; right: clamp(10px, 4vw, 28px); top: calc(var(--ph) - var(--aw) * .92 - 4px); width: var(--aw); pointer-events: none; }
 .hero__arty img { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
-.hero__arty::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -3px; height: 9px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.42), rgba(0,0,0,0) 70%); }
-.hero__school { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .9; }
-.hero__school img { width: 40px; height: 40px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; flex: none; }
+.hero__arty::after { content: ""; position: absolute; left: 14%; right: 10%; bottom: -2px; height: 8px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(40,29,53,.28), rgba(40,29,53,.1) 55%, rgba(40,29,53,0) 75%); }
+.hero__school { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--plum); opacity: .85; }
+.hero__school img { width: 40px; height: 40px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; flex: none; box-shadow: 0 2px 8px rgba(40,29,53,.12); }
+.hero .btn--ghost { color: var(--plum); border-color: var(--plum); background: transparent; } .hero .btn--ghost:hover { background: rgba(40,29,53,.07); }
 @media (min-width: 900px) {
   .hero { --aw: clamp(150px, 12.5vw, 188px); min-height: clamp(560px, 76vh, 720px); display: flex; align-items: center; padding-block: clamp(48px, 6vw, 80px) clamp(150px, 15vw, 200px); }
-  .hero__photo { position: absolute; inset: 0 auto 0 0; height: auto; width: min(52%, 820px); }
+  .hero__photo { position: absolute; inset: 0 auto 0 0; height: auto; width: min(54%, 840px);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 34%, rgba(0,0,0,.82) 48%, rgba(0,0,0,.5) 62%, rgba(0,0,0,.2) 78%, transparent 98%), linear-gradient(to bottom, #000 0%, #000 54%, rgba(0,0,0,.55) 74%, rgba(0,0,0,.2) 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 34%, rgba(0,0,0,.82) 48%, rgba(0,0,0,.5) 62%, rgba(0,0,0,.2) 78%, transparent 98%), linear-gradient(to bottom, #000 0%, #000 54%, rgba(0,0,0,.55) 74%, rgba(0,0,0,.2) 88%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
   .hero__photo img { object-position: 0% 50%; }
-  .hero__photo::after { background:
-    linear-gradient(to right, rgba(40,29,53,0) 0%, rgba(40,29,53,0) 34%, rgba(40,29,53,.14) 46%, rgba(40,29,53,.38) 58%, rgba(40,29,53,.68) 70%, rgba(40,29,53,.9) 84%, #281D35 98%),
-    linear-gradient(to top, #281D35 0%, rgba(40,29,53,.92) 8%, rgba(40,29,53,.6) 18%, rgba(40,29,53,.25) 30%, rgba(40,29,53,0) 44%),
-    linear-gradient(to bottom, rgba(40,29,53,.5) 0%, rgba(40,29,53,0) 14%); }
-  .hero__floor { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(110px, 16%, 160px); z-index: 0; pointer-events: none; background: linear-gradient(to top, rgba(201,184,166,.16), rgba(201,184,166,.06) 55%, rgba(201,184,166,0)); }
+  .hero__floor { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(120px, 20%, 180px); z-index: 0; pointer-events: none; background: linear-gradient(to top, rgba(223,234,192,.75), rgba(227,219,239,.45) 55%, rgba(227,219,239,0)); }
+  .hero__art { width: min(120%, 1300px); bottom: -75%; }
   .hero__in { margin-top: 0; width: 100%; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
   .hero__text { grid-column: 2; }
   .hero__arty { top: auto; bottom: 10px; right: clamp(20px, 5vw, 80px); }
-  .hero__arty::after { bottom: -4px; height: 12px; }
+  .hero__arty::after { bottom: -3px; height: 12px; }
 }
-@media (min-width: 900px) and (max-width: 1100px) { .hero__photo { width: 48%; } .hero__in { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); } }
+@media (min-width: 900px) and (max-width: 1100px) { .hero__photo { width: 50%; } .hero__in { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); } }
 .hero h1 { letter-spacing: -0.005em; margin-bottom: .15em; max-width: 14ch; }
 @media (min-width: 900px) { .hero h1 { max-width: 16ch; } }
-.hero__slogan { font-family: var(--font-display); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 2rem); color: var(--rose); margin: 0 0 .5em; }
-.hero .lead { color: var(--on-dark-soft); font-size: clamp(1rem, 1.3vw, 1.15rem); }
+.hero__slogan { font-family: var(--font-display); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 2rem); color: #6B5A8E; margin: 0 0 .5em; }
+.hero .lead { color: #3d3150; font-size: clamp(1rem, 1.3vw, 1.15rem); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.hero__brand { margin: 18px 0 0; font-size: .7rem; letter-spacing: .3em; opacity: .55; }
+.hero__brand { margin: 18px 0 0; font-size: .7rem; letter-spacing: .3em; opacity: .6; color: var(--plum); }
 .resonance__line { stroke-dasharray: 1; animation: draw 28s linear infinite; }
 @keyframes draw { 0% { stroke-dashoffset: 1; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
 html[data-motion='off'] .resonance__line { stroke-dasharray: none; }

@@ -41,7 +41,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero__photo"><img src={media.corridorHero.src} alt={media.corridorHero.alt} width="1280" height="1185" fetchPriority="high" /></div>
         <div className="hero__floor" aria-hidden="true" />
-        <ResonanceGraphic className="hero__art" />
+        <ResonanceGraphic className="hero__art" variant="symphony" />
         <div className="container hero__in">
           <div className="hero__text">
             <p className="hero__school"><img src={site.logo.src} alt="" /> <span>{site.officialName}</span></p>
@@ -57,7 +57,7 @@ export default function Home() {
         </div>
         <div className="hero__arty"><img src={mascotAssets.main.kind === 'image' ? mascotAssets.main.src : ''} alt="Арті — маскот школи" loading="eager" /></div>
       </section>
-      <WaveSeparator from="var(--plum)" to="var(--pearl)" />
+      <WaveSeparator from="#E8E8D6" to="var(--pearl)" />
 
       <section className="home-bento" aria-label="ART BENTO">
         <div className="container bento">
