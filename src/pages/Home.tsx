@@ -129,7 +129,7 @@ export default function Home() {
           <div className="dir-strip">
             {directions.map((d) => {
               const p = pearls.find((x) => x.directionId === d.id)!;
-              return <Link key={d.id} to={`/directions/${d.slug}`} className="dir-chip"><PearlOrb pearl={p} size={112} /><b>{d.title}</b><span>{p.name}</span></Link>;
+              return <Link key={d.id} to={`/directions/${d.slug}`} className="dir-chip"><PearlOrb pearl={p} size={156} vivid /><b>{d.title}</b><span>{p.name}</span></Link>;
             })}
           </div>
         </div>

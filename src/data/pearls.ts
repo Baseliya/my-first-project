@@ -24,3 +24,13 @@ export const explorerPearl = {
   id: 'explorer' as string, name: 'Перлина дослідника',
   colors: ['#FFFFFF', '#DFA0BF', '#A69ABF'] as [string, string, string],
 };
+
+/** Яскраві кольори перлин для великої смуги внизу головної — кольори маскота Арті (фіолет, лайм, помаранч, рожевий). */
+export const vividColors: Record<string, [string, string, string]> = {
+  harmony: ['#F1DDFF', '#A24FE0', '#5A1C8C'],
+  rhythm: ['#FFE3F2', '#F2559F', '#A82A6E'],
+  sun: ['#FAFFB8', '#C6E322', '#74920C'],
+  sound: ['#FFF0C4', '#FFA31A', '#C25E06'],
+  voice: ['#FFDDF6', '#D653D0', '#7B2FA0'],
+  color: ['#E9FFA6', '#9B5BF0', '#F5A524'],
+};

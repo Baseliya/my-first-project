@@ -1,9 +1,9 @@
 import { useId } from 'react';
 import { Guitar, Mic, Palette, Piano, Sparkles } from 'lucide-react';
-import { explorerPearl, type Pearl } from '../data/pearls';
+import { explorerPearl, vividColors, type Pearl } from '../data/pearls';
 
 type P = Pick<Pearl, 'name' | 'colors'> & { id?: string };
-interface Props { pearl: P | typeof explorerPearl; size?: number; locked?: boolean; label?: boolean }
+interface Props { pearl: P | typeof explorerPearl; size?: number; locked?: boolean; label?: boolean; vivid?: boolean }
 
 const ukulele = (
   <g fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -33,10 +33,10 @@ function Symbol({ id }: { id?: string }) {
 }
 
 /** Перламутрова перлина: м'які переливи + індивідуальний символ напряму. */
-export function PearlOrb({ pearl, size = 96, locked, label }: Props) {
+export function PearlOrb({ pearl, size = 96, locked, label, vivid }: Props) {
   const uid = useId().replace(/:/g, '');
-  const [light, main] = pearl.colors;
   const pid = (pearl as P).id;
+  const [light, main] = (vivid && pid && vividColors[pid]) || pearl.colors;
   const rot = ({ harmony: 20, rhythm: 70, sun: 130, sound: 200, voice: 260, color: 310 } as Record<string, number>)[pid ?? ''] ?? 0;
   return (
     <figure className="pearl" style={{ width: size, opacity: locked ? 0.45 : 1 }}>
