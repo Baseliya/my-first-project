@@ -1,5 +1,6 @@
 import { PageHero } from '../components/PageHero';
 import { contacts, site } from '../data/site';
+import { safeUrl } from '../utils/safeUrl';
 import { useSeo } from '../hooks/useSeo';
 
 const Pending = () => <span className="muted">буде додано після підтвердження</span>;
@@ -18,7 +19,7 @@ export default function Contacts() {
           <article className="tile tile--pearl c-7"><span className="eyebrow">Зв’язок</span>
             <dl className="dl">{rows.map(([k, v]) => <><dt key={k}>{k}</dt><dd>{v ?? <Pending />}</dd></>)}</dl></article>
           <article className="tile tile--lavender c-12"><span className="eyebrow">Офіційні соціальні мережі</span>
-            <ul className="plain inline">{Object.entries(contacts.social).map(([k, v]) => <li key={k}>{v ? <a href={v} target="_blank" rel="noopener noreferrer">{k}</a> : <span style={{ textTransform: 'capitalize' }}>{k}: <Pending /></span>}</li>)}</ul>
+            <ul className="plain inline">{Object.entries(contacts.social).map(([k, v]) => <li key={k}>{safeUrl(v) ? <a href={safeUrl(v)!} target="_blank" rel="noopener noreferrer">{k}</a> : <span style={{ textTransform: 'capitalize' }}>{k}: <Pending /></span>}</li>)}</ul>
             <p style={{ fontSize: '.85rem', marginBottom: 0 }}>Непідтверджені контакти й посилання не вигадуємо. Додайте їх у <code>src/data/site.ts</code>.</p></article>
           {contacts.mapEmbedUrl && <iframe className="tile c-12" title="Карта розташування школи" src={contacts.mapEmbedUrl} loading="lazy" style={{ border: 0, minHeight: 360 }} />}
         </div>

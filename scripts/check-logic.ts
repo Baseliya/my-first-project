@@ -110,3 +110,11 @@ assert.ok(pz.every((x) => x.type === 'puzzle' && !!getPainting(x.paintingId)));
 assert.ok(validateGame({ ...createGame('puzzle', 'x', 'teacher', 1), topic: 'Тема', paintingId: 'nope' } as never).length > 0);
 assert.ok(validateGame({ ...createGame('puzzle', 'x', 'teacher', 1), topic: 'Тема', grid: 7 } as never).length > 0);
 assert.ok(paintings.every((p) => p.title && p.artist && p.src));
+
+// Безпека: експорт без формульної ін'єкції, безпечні посилання
+import { toCsv, toTsv } from '../src/utils/payments';
+import { safeUrl } from '../src/utils/safeUrl';
+assert.ok(toCsv([['=HYPERLINK("x")', '+1', '-2', '@a', 'Звичайний', 5, -3]]).includes(`"'=HYPERLINK(""x"")";"'+1";"'-2";"'@a";"Звичайний";"5";"-3"`));
+assert.equal(toTsv([['=1+1', 'ok', -4]]), "'=1+1\tok\t-4");
+assert.equal(safeUrl('javascript:alert(1)'), null); assert.equal(safeUrl('data:text/html,x'), null); assert.equal(safeUrl(''), null);
+assert.equal(safeUrl('https://example.com/a'), 'https://example.com/a');

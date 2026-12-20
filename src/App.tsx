@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Home from './pages/Home';
+import { DEMO_SECTIONS } from './data/demoFlag';
 
 const Lazy = {
   About: lazy(() => import('./pages/About')),
@@ -20,13 +21,14 @@ const Lazy = {
   Contacts: lazy(() => import('./pages/Contacts')),
   Arty: lazy(() => import('./pages/ArtyWorld')),
   Transparency: lazy(() => import('./pages/Transparency')),
-  Cabinet: lazy(() => import('./pages/Cabinet')),
-  Payment: lazy(() => import('./pages/Payment')),
-  Crm: lazy(() => import('./pages/Crm')),
-  LabGames: lazy(() => import('./pages/LabGames')),
-  Admin: lazy(() => import('./pages/Admin')),
   NotFound: lazy(() => import('./pages/NotFound')),
 };
+
+// Демо-розділи: у робочій збірці прапорець = false, тож і маршрути, і код цих сторінок у збірку не потрапляють.
+const Demo = DEMO_SECTIONS ? {
+  Cabinet: lazy(() => import('./pages/Cabinet')), Payment: lazy(() => import('./pages/Payment')), Crm: lazy(() => import('./pages/Crm')),
+  LabGames: lazy(() => import('./pages/LabGames')), Admin: lazy(() => import('./pages/Admin')),
+} : null;
 
 export default function App() {
   return (
@@ -50,12 +52,12 @@ export default function App() {
           <Route path="contacts" element={<Lazy.Contacts />} />
           <Route path="arty" element={<Lazy.Arty />} />
           <Route path="transparency" element={<Lazy.Transparency />} />
-          <Route path="cabinet" element={<Lazy.Cabinet />} />
-          <Route path="payment" element={<Lazy.Payment />} />
-          <Route path="crm" element={<Lazy.Crm />} />
-          <Route path="lab/games" element={<Lazy.LabGames />} />
-          <Route path="lab/games/:id" element={<Lazy.LabGames />} />
-          <Route path="admin" element={<Lazy.Admin />} />
+          {Demo && <Route path="cabinet" element={<Demo.Cabinet />} />}
+          {Demo && <Route path="payment" element={<Demo.Payment />} />}
+          {Demo && <Route path="crm" element={<Demo.Crm />} />}
+          {Demo && <Route path="lab/games" element={<Demo.LabGames />} />}
+          {Demo && <Route path="lab/games/:id" element={<Demo.LabGames />} />}
+          {Demo && <Route path="admin" element={<Demo.Admin />} />}
           <Route path="*" element={<Lazy.NotFound />} />
         </Route>
       </Routes>

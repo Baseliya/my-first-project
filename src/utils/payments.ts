@@ -70,8 +70,10 @@ export const money = (n: number) => `${Math.round(n).toLocaleString('uk-UA')} �
 export const fullName = (s: Student) => `${s.surname} ${s.name} ${s.patronymic}`;
 
 /** CSV для Excel (роздільник «;», BOM для кирилиці). */
-export const toCsv = (rows: (string | number)[][]) => '﻿' + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
-export const toTsv = (rows: (string | number)[][]) => rows.map((r) => r.join('\t')).join('\n');
+/** Захист від «формульної ін'єкції» в Excel: текст, що починається з = + - @, табуляції чи CR, екрануємо апострофом. */
+export const safeCell = (c: string | number): string => { const s = String(c); return typeof c === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; };
+export const toCsv = (rows: (string | number)[][]) => '﻿' + rows.map((r) => r.map((c) => `"${safeCell(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+export const toTsv = (rows: (string | number)[][]) => rows.map((r) => r.map(safeCell).join('\t')).join('\n');
 
 /** Перевірка файлу квитанції на клієнті. Серверна перевірка (MIME за вмістом, антивірус, ліміти) — обов'язкова окремо. */
 export const MAX_FILE = 10 * 1024 * 1024;

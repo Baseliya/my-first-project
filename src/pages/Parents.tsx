@@ -3,6 +3,7 @@ import { Lock } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { Faq } from '../components/Faq';
 import { SoonBadge } from '../components/DemoNotice';
+import { DEMO_SECTIONS } from '../data/demoFlag';
 import { academicYears, currentYear, parentFaq, parentSections } from '../data/parents';
 import { useSeo } from '../hooks/useSeo';
 
@@ -14,7 +15,7 @@ export default function Parents() {
   return (
     <>
       <PageHero eyebrow="PARENTS" title="Батькам" lead="Практична інформація про навчальний рік, документи та вступ.">
-        <div className="hero__cta" style={{ marginTop: 16 }}><Link to="/cabinet" className="btn btn--lime"><Lock size={16} /> Особистий кабінет</Link><span className="badge badge--demo" style={{ alignSelf: 'center' }}>Демо-прототип</span></div>
+        {DEMO_SECTIONS && <div className="hero__cta" style={{ marginTop: 16 }}><Link to="/cabinet" className="btn btn--lime"><Lock size={16} /> Особистий кабінет</Link><span className="badge badge--demo" style={{ alignSelf: 'center' }}>Демо-прототип</span></div>}
       </PageHero>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">

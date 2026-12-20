@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Waves } from 'lucide-react';
 import { contacts, footerExtra, navItems, site } from '../data/site';
+import { DEMO_SECTIONS } from '../data/demoFlag';
 import { useMotion } from '../hooks/useMotion';
+import { safeUrl } from '../utils/safeUrl';
 import { ResonanceGraphic } from './ResonanceGraphic';
 
 function Header() {
@@ -46,12 +48,12 @@ function Footer() {
             <p>{site.address}</p>
             {contacts.phone && <p>{contacts.phone}</p>}
             {contacts.email && <p>{contacts.email}</p>}
-            {social.length > 0 && <ul>{social.map(([k, v]) => <li key={k}><a href={v!} rel="noopener noreferrer" target="_blank">{k}</a></li>)}</ul>}
+            {social.length > 0 && <ul>{social.map(([k, v]) => <li key={k}><a href={safeUrl(v) ?? '#'} rel="noopener noreferrer" target="_blank">{k}</a></li>)}</ul>}
             <ul style={{ marginTop: 6 }}>{footerExtra.filter((n) => n.to !== '/transparency').map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}</ul>
           </div>
         </div>
         <Link to="/transparency" className="footer__open">Прозорість та інформаційна відкритість</Link>
-        <div className="footer__bottom"><span>© {new Date().getFullYear()} {site.officialName}</span><span>ART SPACE 16 · версія 1.2 · демонстраційна</span></div>
+        <div className="footer__bottom"><span>© {new Date().getFullYear()} {site.officialName}</span><span>{DEMO_SECTIONS ? 'ART SPACE 16 · версія 1.2 · демонстраційна' : 'ART SPACE 16'}</span></div>
       </div>
     </footer>
   );
