@@ -1,3 +1,4 @@
+import { getPainting } from './paintings';
 import type { Game, GameStatus, LabRole, MediaItem, PlayResult, ScoreOut, Scoring } from './types';
 import { NOTES } from './types';
 
@@ -98,6 +99,10 @@ export function validateGame(g: Game): string[] {
     case 'quest':
       if (g.steps.length < 1) e.push('Додайте хоча б один крок квесту.');
       if (g.steps.some((s) => !s.title.trim())) e.push('У кроці квесту немає назви.');
+      break;
+    case 'puzzle':
+      if (!getPainting(g.paintingId)) e.push('Оберіть картину зі списку.');
+      if (g.grid !== 5 && g.grid !== 10) e.push('Розмір пазла: 5×5 або 10×10.');
       break;
     case 'module':
       if (g.html.trim().length < 20) e.push('Модуль порожній.');

@@ -1,7 +1,7 @@
 // ART LAB — декларативна модель гри. Гра = JSON-опис (без коду) + універсальний програвач за полем `type`.
 // У продакшні ці записи живуть у БД; тут — демо у пам'яті сторінки.
 
-export type GameType = 'quiz' | 'audioQuiz' | 'matching' | 'memory' | 'sequence' | 'rhythm' | 'color' | 'quest' | 'module';
+export type GameType = 'quiz' | 'audioQuiz' | 'matching' | 'memory' | 'sequence' | 'rhythm' | 'color' | 'quest' | 'module' | 'puzzle';
 export type GameStatus = 'draft' | 'review' | 'approved' | 'published' | 'hidden' | 'archived';
 export type LabRole = 'director' | 'editor' | 'teacher' | 'student';
 
@@ -37,7 +37,9 @@ export interface RhythmGame extends Base { type: 'rhythm'; prompt: string; bpm: 
 export interface QuestGame extends Base { type: 'quest'; steps: QuestStep[] }
 /** Ізольований модуль: власний HTML у sandbox-iframe без доступу до сайту. */
 export interface ModuleGame extends Base { type: 'module'; html: string; moduleVersion: string }
-export type Game = QuizGame | MatchingGame | MemoryGame | SequenceGame | RhythmGame | QuestGame | ModuleGame;
+/** Пазл-картина: скласти пазл (5×5 або 10×10), потім вгадати картину й автора. */
+export interface PuzzleGame extends Base { type: 'puzzle'; paintingId: string; grid: 5 | 10 }
+export type Game = QuizGame | MatchingGame | MemoryGame | SequenceGame | RhythmGame | QuestGame | ModuleGame | PuzzleGame;
 
 /** Підсумок проходження, який повертає будь-який програвач. */
 export interface PlayResult { correct: number; total: number; hints: number }
@@ -47,7 +49,7 @@ export const STATUS_LABEL: Record<GameStatus, string> = {
   draft: 'Чернетка', review: 'На погодженні', approved: 'Погоджено', published: 'Опубліковано', hidden: 'Приховано', archived: 'В архіві',
 };
 export const TYPE_LABEL: Record<GameType, string> = {
-  quiz: 'Вікторина', audioQuiz: 'Аудіовікторина', matching: 'Відповідності', memory: 'Музична пам’ять', sequence: 'Послідовність', rhythm: 'Ритмічний тренажер', color: 'Кольорове завдання', quest: 'Творчий квест', module: 'Ізольований модуль',
+  quiz: 'Вікторина', audioQuiz: 'Аудіовікторина', matching: 'Відповідності', memory: 'Музична пам’ять', sequence: 'Послідовність', rhythm: 'Ритмічний тренажер', color: 'Кольорове завдання', quest: 'Творчий квест', module: 'Ізольований модуль', puzzle: 'Пазл-картина',
 };
 export const GRADES = ['Усі класи', '1–2 клас', '3–4 клас', '5–7 клас'];
 export const SUBJECTS = ['Загальне', 'Теоретичні дисципліни', 'Фортепіано', 'Сольний спів', 'Гітара', 'Укулеле', 'Баян та акордеон', 'Образотворче мистецтво'];

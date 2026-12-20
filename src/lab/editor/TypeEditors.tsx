@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import type { Game, MediaRef, Question } from '../../data/games/types';
 import { NOTES } from '../../data/games/types';
 import { NoteButton } from '../players/common';
+import { getPainting, paintings } from '../../data/games/paintings';
 
 type P<T extends Game> = { game: T; set: (p: Partial<T>) => void };
 const swap = <T,>(a: T[], i: number, d: -1 | 1): T[] => { const j = i + d; if (j < 0 || j >= a.length) return a; const r = [...a]; [r[i], r[j]] = [r[j], r[i]]; return r; };
@@ -127,6 +128,20 @@ export function ModuleEditor({ game, set }: P<Extract<Game, { type: 'module' }>>
       <p className="notice" role="note"><span><b>Ізольований модуль.</b> HTML-гра (наприклад, створена в Claude) запускається в sandbox-вікні без доступу до сайту, мережі й даних. Результат передається лише повідомленням <code>parent.postMessage({'{'}type:'art-lab:result', correct, total{'}'}, '*')</code>. Перед публікацією модуль перевіряє адміністрація. Зовнішні адреси та вкладені iframe заборонені.</span></p>
       <label className="field"><span>Версія модуля</span><input value={game.moduleVersion} onChange={(e) => set({ moduleVersion: e.target.value })} /></label>
       <label className="field"><span>Код модуля (один HTML-файл)</span><textarea className="ed-code" rows={12} spellCheck={false} value={game.html} onChange={(e) => set({ html: e.target.value })} /></label>
+    </div>
+  );
+}
+
+export function PuzzleEditor({ game, set }: P<Extract<Game, { type: 'puzzle' }>>) {
+  const p = getPainting(game.paintingId);
+  return (
+    <div className="stack">
+      <div className="grid2">
+        <label className="field"><span>Картина</span><select value={game.paintingId} onChange={(e) => set({ paintingId: e.target.value })}>{paintings.map((x) => <option key={x.id} value={x.id}>{x.title} — {x.artist}</option>)}</select></label>
+        <label className="field"><span>Розмір пазла</span><select value={game.grid} onChange={(e) => set({ grid: Number(e.target.value) as 5 | 10 })}><option value={5}>5×5 (25 деталей)</option><option value={10}>10×10 (100 деталей)</option></select></label>
+      </div>
+      {p && <img className="lab-media" src={p.src} alt={p.alt} style={{ maxWidth: 320 }} />}
+      <p className="muted">Після пазла учень обирає назву картини й автора серед варіантів. Ілюстрації — спрощені «за мотивами» відомих творів, не репродукції.</p>
     </div>
   );
 }

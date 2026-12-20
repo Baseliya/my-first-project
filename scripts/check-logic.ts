@@ -101,3 +101,12 @@ assert.ok(validateMedia('image', { name: 'a.svg', type: 'image/svg+xml', size: 1
 assert.ok(validateMedia('audio', { name: 'a.mp3', type: 'audio/mpeg', size: 20_000_000 }));
 assert.equal(validateMedia('video', { name: 'a.mp4', type: 'video/mp4', size: 1000 }), null);
 console.log('Усі перевірки логіки пройдено ✓');
+
+// Пазл-картина
+import { paintings, getPainting } from '../src/data/games/paintings';
+const pz = seedGames.filter((x) => x.type === 'puzzle');
+assert.ok(pz.length >= 4 && pz.some((x) => x.type === 'puzzle' && x.grid === 5) && pz.some((x) => x.type === 'puzzle' && x.grid === 10));
+assert.ok(pz.every((x) => x.type === 'puzzle' && !!getPainting(x.paintingId)));
+assert.ok(validateGame({ ...createGame('puzzle', 'x', 'teacher', 1), topic: 'Тема', paintingId: 'nope' } as never).length > 0);
+assert.ok(validateGame({ ...createGame('puzzle', 'x', 'teacher', 1), topic: 'Тема', grid: 7 } as never).length > 0);
+assert.ok(paintings.every((p) => p.title && p.artist && p.src));

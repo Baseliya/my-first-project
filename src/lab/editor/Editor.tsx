@@ -7,7 +7,7 @@ import { pearls } from '../../data/pearls';
 import { PearlOrb } from '../../components/PearlOrb';
 import { useGames } from '../GamesContext';
 import { GamePlayer } from '../GamePlayer';
-import { MatchingEditor, MemoryEditor, ModuleEditor, QuestEditor, QuestionsEditor, RhythmEditor, SequenceEditor } from './TypeEditors';
+import { MatchingEditor, MemoryEditor, ModuleEditor, PuzzleEditor, QuestEditor, QuestionsEditor, RhythmEditor, SequenceEditor } from './TypeEditors';
 
 type Tab = 'basic' | 'content' | 'score' | 'media' | 'preview' | 'publish';
 const TABS: [Tab, string][] = [['basic', 'Основне'], ['content', 'Завдання'], ['score', 'Бали та перлини'], ['media', 'Медіа'], ['preview', 'Попередній перегляд'], ['publish', 'Публікація']];
@@ -38,6 +38,7 @@ function Content({ g, set, ro }: { g: Game; set: (p: Partial<Game>) => void; ro:
       {g.type === 'sequence' && <SequenceEditor game={g} set={s} />}
       {g.type === 'rhythm' && <RhythmEditor game={g} set={s} />}
       {g.type === 'quest' && <QuestEditor game={g} set={s} />}
+      {g.type === 'puzzle' && <PuzzleEditor game={g} set={s} />}
       {g.type === 'module' && <ModuleEditor game={g} set={s} />}
     </fieldset>
   );

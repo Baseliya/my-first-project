@@ -11,7 +11,7 @@ import type { PlayerProps } from './players/common';
 const PLAYERS: Record<Game['type'], ComponentType<PlayerProps<never>>> = {
   quiz: lazy(() => import('./players/Quiz')), audioQuiz: lazy(() => import('./players/Quiz')), color: lazy(() => import('./players/Quiz')),
   matching: lazy(() => import('./players/Matching')), memory: lazy(() => import('./players/Memory')), sequence: lazy(() => import('./players/Sequence')),
-  rhythm: lazy(() => import('./players/Rhythm')), quest: lazy(() => import('./players/Quest')), module: lazy(() => import('./players/Module')),
+  rhythm: lazy(() => import('./players/Rhythm')), quest: lazy(() => import('./players/Quest')), module: lazy(() => import('./players/Module')), puzzle: lazy(() => import('./players/Puzzle')),
 } as never;
 
 class Boundary extends Component<{ children: ReactNode; onReset: () => void }, { err: boolean }> {

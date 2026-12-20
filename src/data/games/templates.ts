@@ -18,6 +18,7 @@ export const TEMPLATES: TemplateMeta[] = [
   { type: 'rhythm', title: TYPE_LABEL.rhythm, desc: 'Послухати ритм і повторити його на сітці.' },
   { type: 'color', title: TYPE_LABEL.color, desc: 'Запитання з кольоровими варіантами: змішування, тони, палітра.' },
   { type: 'quest', title: TYPE_LABEL.quest, desc: 'Покрокове творче завдання з відмітками виконання.' },
+  { type: 'puzzle', title: TYPE_LABEL.puzzle, desc: 'Скласти пазл відомої картини (5×5 або 10×10), потім вгадати її назву й автора.' },
   { type: 'module', title: TYPE_LABEL.module, desc: 'Окрема гра (від Claude чи іншого інструмента) в ізольованому sandbox-вікні.' },
 ];
 
@@ -42,6 +43,7 @@ export function createGame(type: GameType, author: string, authorRole: LabRole, 
     case 'sequence': return { ...b, type, title: 'Нова послідовність', prompt: 'Розташуйте елементи у правильному порядку.', items: ['Перший', 'Другий', 'Третій'] };
     case 'rhythm': return { ...b, type, title: 'Ритмічний тренажер', subject: 'Теоретичні дисципліни', prompt: 'Послухайте ритм і повторіть його.', bpm: 90, pattern: [true, false, true, false, true, true, false, false] };
     case 'quest': return { ...b, type, title: 'Творчий квест', subject: 'Образотворче мистецтво', steps: [{ title: 'Крок 1', text: 'Опишіть завдання для учня.', needAnswer: false }] };
+    case 'puzzle': return { ...b, type, title: 'Пазл-картина', subject: 'Образотворче мистецтво', paintingId: 'sunflowers', grid: 5 as const };
     case 'module': return { ...b, type, title: 'Ізольований модуль', html: SANDBOX_SAMPLE, moduleVersion: '0.1.0' };
   }
 }
