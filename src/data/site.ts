@@ -10,6 +10,8 @@ export const site = {
   academicYearStart: { month: 9, day: 1 },
   /** Поки false — форма консультації працює лише в демонстраційному режимі. */
   consultationBackendEnabled: false,
+  /** Демонстраційні ігри ART LAB. На робочому сайті вимкнено: ігри з’являться лише після наповнення справжнім змістом. */
+  demoGamesEnabled: false,
   logo: { src: asset('/images/brand/logo-oshm16.jpg'), alt: 'Логотип Одеської школи мистецтв №16' },
 };
 

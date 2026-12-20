@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import type { Game, GameType, LabRole, MediaItem } from '../data/games/types';
 import { seedGames } from '../data/games/seed';
+import { site } from '../data/site';
 import { createGame } from '../data/games/templates';
 import { can, nextOrder, validateGame, type Action } from '../data/games/logic';
 import { STATUS_LABEL } from '../data/games/types';
@@ -26,7 +27,7 @@ const stamp = () => new Date().toISOString().slice(0, 16).replace('T', ' ');
  */
 export function GamesProvider({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<LabRole | null>(null);
-  const [games, setGames] = useState<Game[]>(seedGames);
+  const [games, setGames] = useState<Game[]>(site.demoGamesEnabled ? seedGames : []);
   const [audit, setAudit] = useState<string[]>([]);
   const [earned, setEarned] = useState<Record<string, string>>({});
   const user = role && role !== 'student' ? USER_NAME[role] : 'Учень (демо)';

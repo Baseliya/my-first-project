@@ -7,6 +7,7 @@ import { GamePlayer } from '../lab/GamePlayer';
 import { visibleToStudents } from '../data/games/logic';
 import { DIFFICULTY_LABEL, GRADES, SUBJECTS, TYPE_LABEL } from '../data/games/types';
 import { pearls } from '../data/pearls';
+import { site } from '../data/site';
 import { useSeo } from '../hooks/useSeo';
 
 export default function LabGames() {
@@ -19,6 +20,12 @@ export default function LabGames() {
   const list = pub.filter((x) => (!grade || x.grade === grade || x.grade === 'Усі класи') && (!subj || x.subject === subj) && (!diff || String(x.difficulty) === diff));
   const mine = pearls.filter((p) => earned[p.id]);
 
+  if (!site.demoGamesEnabled) return (
+    <>
+      <PageHero eyebrow="ART LAB" title="Ігри та завдання" lead="Навчальні ігри з’являться тут найближчим часом." />
+      <section className="section" style={{ paddingTop: 0 }}><div className="container"><p><Link to="/lab">← До ART LAB</Link></p></div></section>
+    </>
+  );
   if (id) return (
     <>
       <PageHero eyebrow="ART LAB · ІГРИ" title={g ? g.title : 'Гру не знайдено'} crumbs={[{ to: '/lab', label: 'ART LAB' }, { to: '/lab/games', label: 'Ігри' }, { label: g?.title ?? '—' }]} />

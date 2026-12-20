@@ -166,14 +166,6 @@ a.tile:hover .pearl { transform: translateY(-3px); }
 .faq details { background: #fff; border-radius: var(--radius-s); padding: 14px 18px; margin-bottom: 10px; box-shadow: var(--shadow-s); }
 .faq summary { cursor: pointer; font-weight: 700; } .faq p { margin: 10px 0 0; color: var(--ink-soft); }
 
-/* Lissajous */
-.liss { display: grid; gap: 24px; align-items: center; margin-top: 20px; }
-@media (min-width: 800px) { .liss { grid-template-columns: minmax(0, 420px) 1fr; } }
-.liss svg { width: 100%; height: auto; border-radius: 28px; box-shadow: var(--shadow-m); }
-.liss__ctl { display: grid; gap: 16px; } .liss__ctl label { display: grid; gap: 6px; font-weight: 600; }
-.liss input[type='range'] { width: 100%; accent-color: var(--plum); height: 28px; }
-.liss__ctl .btn { justify-self: start; }
-
 /* HERO: напрями-чипси та картка ART DISCOVERY заповнюють порожні зони */
 .hero__brand { width: fit-content; }
 .hero__dirs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 22px; }
