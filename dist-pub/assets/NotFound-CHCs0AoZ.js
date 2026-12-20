@@ -1,0 +1,1 @@
+import{P as e,V as t,t as n}from"./index-DvZsVIfG.js";import{t as r}from"./PageHero-B1IrijQN.js";var i=e();function a(){return n(`Сторінку не знайдено`),(0,i.jsx)(r,{title:`Сторінку не знайдено`,lead:(0,i.jsxs)(i.Fragment,{children:[`Можливо, адресу змінено. `,(0,i.jsx)(t,{to:`/`,style:{color:`var(--lime)`},children:`Повернутися на головну`})]})})}export{a as default};

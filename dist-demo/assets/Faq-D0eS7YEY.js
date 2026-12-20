@@ -1,0 +1,1 @@
+import{ht as e}from"./index-BhaYRBTG.js";var t=e();function n({items:e}){return(0,t.jsx)(`div`,{className:`faq`,children:e.map(e=>(0,t.jsxs)(`details`,{children:[(0,t.jsx)(`summary`,{children:e.q}),(0,t.jsx)(`p`,{children:e.a})]},e.q))})}export{n as t};

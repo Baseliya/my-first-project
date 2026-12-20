@@ -8,7 +8,8 @@
 ```bash
 npm install
 npm run dev          # розробка: http://localhost:5173
-npm run build        # перевірка типів + збірка у dist/
+npm run build        # робоча збірка у dist/ (БЕЗ демо-розділів CRM/ADMIN/оплати)
+npm run build:demo   # збірка з демо-розділами (лише для показу, не для хостингу)
 npm run preview      # локальний перегляд збірки
 npm run test:logic   # перевірка логіки ART DISCOVERY та хронології
 ```
