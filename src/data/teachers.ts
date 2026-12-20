@@ -29,7 +29,7 @@ export const teachers: Teacher[] = [
   { slug: 'olha-vasylivna', name: 'Ольга Василівна', directionIds: ['piano'], subjects: 'Фортепіано' },
   { slug: 'oleh-mykolaiovych', name: 'Олег Миколайович', directionIds: [], subjects: 'Імпровізація' },
   { slug: 'marharyta-volodymyrivna', name: 'Маргарита Володимирівна', directionIds: ['voice'], subjects: 'Сольний спів' },
-  { slug: 'mariia-volodymyrivna', name: 'Марія Володимирівна', directionIds: [], subjects: 'Теоретичні дисципліни' },
+  { slug: 'mariia-vadymivna', name: 'Марія Вадимівна', directionIds: [], position: 'Завідувачка відділу вокально-теоретичних дисциплін, викладачка теоретичних дисциплін', subjects: 'Теоретичні дисципліни' },
   { slug: 'olha-serhiivna', name: 'Ольга Сергіївна', directionIds: ['voice'], subjects: 'Сольний спів' },
   { slug: 'svitlana-oleksiivna', name: 'Світлана Олексіївна', directionIds: ['guitar', 'ukulele'], subjects: 'Гітара, укулеле' },
   { slug: 'bohdan-volodymyrovych', name: 'Богдан Володимирович', directionIds: ['guitar', 'accordion'], subjects: 'Гітара, баян' },
