@@ -22,7 +22,7 @@ export default function Directions() {
               <div className="bento">
                 {g.items.map((d) => (
                   <Link key={d.id} to={`/directions/${d.slug}`} className={`tile tile--${d.accent === 'pearl' ? 'pearl' : d.accent} c-4 tile--min`}>
-                    <div className="tile__top"><PearlOrb pearl={getPearlByDirection(d.id)} size={64} /></div>
+                    <div className="tile__top"><PearlOrb pearl={getPearlByDirection(d.id)} size={156} art /></div>
                     <h3>{d.title}</h3><p>{d.tagline}</p>
                     {d.minAge && <span className="badge" style={{ alignSelf: 'flex-start' }}>з повних {d.minAge} років</span>}
                   </Link>

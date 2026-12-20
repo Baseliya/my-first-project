@@ -41,7 +41,7 @@ export default function DirectionPage() {
           </div>
           <aside>
             <div className="tile tile--plum" style={{ alignItems: 'center', textAlign: 'center' }}>
-              <PearlOrb pearl={pearl} size={120} /><h3>{pearl.name}</h3><p>{pearl.meaning}</p>
+              <PearlOrb pearl={pearl} size={168} art /><h3>{pearl.name}</h3><p>{pearl.meaning}</p>
             </div>
           </aside>
         </div>
