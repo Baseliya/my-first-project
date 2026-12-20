@@ -24,7 +24,7 @@ export default function Directions() {
                   <Link key={d.id} to={`/directions/${d.slug}`} className={`tile tile--${d.accent === 'pearl' ? 'pearl' : d.accent} c-4 tile--min`}>
                     <div className="tile__top"><PearlOrb pearl={getPearlByDirection(d.id)} size={156} art /></div>
                     <h3>{d.title}</h3><p>{d.tagline}</p>
-                    {d.minAge && <span className="badge" style={{ alignSelf: 'flex-start' }}>з повних {d.minAge} років</span>}
+                    {d.minAge && <span className="badge" style={{ alignSelf: 'flex-start' }}>{d.ageLabel ?? `з ${d.minAge} років`}</span>}
                   </Link>
                 ))}
               </div>

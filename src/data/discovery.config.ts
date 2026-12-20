@@ -40,7 +40,7 @@ export const discoverySettings = {
   /** Якщо «близьких до лідера» напрямів більше за maxRecommendations — це «Творчий дослідник». */
   disclaimer: 'Це рекомендація за вашими інтересами, а не оцінка здібностей. Найкращий спосіб обрати — спробувати.',
   /** Підтверджені вікові умови вступу (напрям → мінімальний вік). Інші не вигадуємо. */
-  confirmedMinAge: { guitar: 7 } as Partial<Record<DirectionId, number>>,
+  confirmedMinAge: { piano: 6, guitar: 8, ukulele: 7, accordion: 8, voice: 6, visual: 6 } as Partial<Record<DirectionId, number>>,
 };
 
 const neutral: AnswerOption = { id: 'undecided', label: 'Ще не визначилась / не знаю', neutral: true };
