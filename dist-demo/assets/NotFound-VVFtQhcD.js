@@ -1,1 +1,0 @@
-import{Ct as e,F as t,ht as n}from"./index-BhaYRBTG.js";import{t as r}from"./PageHero-DbWWwvcl.js";var i=n();function a(){return t(`Сторінку не знайдено`),(0,i.jsx)(r,{title:`Сторінку не знайдено`,lead:(0,i.jsxs)(i.Fragment,{children:[`Можливо, адресу змінено. `,(0,i.jsx)(e,{to:`/`,style:{color:`var(--lime)`},children:`Повернутися на головну`})]})})}export{a as default};

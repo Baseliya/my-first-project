@@ -4,3 +4,6 @@ dist
 .DS_Store
 dist-artifact
 dist-crm
+dist-pub
+dist-demo
+export
