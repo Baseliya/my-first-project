@@ -1,7 +1,9 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { FilePen, FileText, ShieldCheck, FilePlus2, Handshake, MapPin } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { ConsultationForm } from '../components/ConsultationForm';
 import { directions } from '../data/directions';
+import { ResonanceGraphic } from '../components/ResonanceGraphic';
 import { useSeo } from '../hooks/useSeo';
 
 const steps = [
@@ -9,7 +11,14 @@ const steps = [
   { t: 'Записатися на консультацію', d: 'Залиште заявку у формі нижче.', to: '#consultation' },
   { t: 'Познайомитися зі школою та викладачами', d: 'Побачте простір школи та познайомтеся з педагогами.', to: '/tour' },
   { t: 'Дізнатися про офіційні умови вступу', d: 'Умови, правила прийому та документи — у розділі «Прозорість».', to: '/transparency' },
-  { t: 'Подати необхідні документи', d: 'Заява за формою Ф-1, копія свідоцтва про народження, документи на пільги (за наявності), медична довідка.', to: '#terms' },
+  { t: 'Подати необхідні документи', d: 'Перелік документів — у блоці «Документи, необхідні для вступу» нижче.', to: '#terms' },
+];
+
+const docs = [
+  { n: '01', Icon: FilePen, t: 'Заява про вступ', d: 'Заява про вступ до мистецької школи на ім’я директора.' },
+  { n: '02', Icon: FileText, t: 'Свідоцтво про народження', d: 'Копія свідоцтва про народження дитини.' },
+  { n: '03', Icon: ShieldCheck, t: 'Документи на пільги', d: 'Копії документів, що підтверджують право на пільгову оплату навчання (за наявності).' },
+  { n: '04', Icon: FilePlus2, t: 'Медична довідка', d: 'Медична довідка, в якій зазначено, що дитина не має протипоказань до навчання в мистецькій школі.' },
 ];
 
 const ages: [string, string][] = [
@@ -39,15 +48,6 @@ export default function Admission() {
             <ul>{ages.map(([n, a]) => <li key={n}><b>{n}</b> — {a}</li>)}</ul>
             <h3>Відбір</h3>
             <p>Приймальна комісія оцінює музичний слух, почуття ритму, музичну пам’ять і академічні здібності дитини.</p>
-            <h3>Заяви та документи</h3>
-            <p>Для вступу до школи документи надаються в електронному вигляді:</p>
-            <ol>
-              <li>заява вступника за формою Ф-1;</li>
-              <li>копія свідоцтва про народження;</li>
-              <li>документи, що надають право на пільги;</li>
-              <li>медична довідка, у якій зазначено, що дитина не має протипоказань для навчання у мистецькій школі.</li>
-            </ol>
-            <p>Після зарахування підписується договір про надання освітніх послуг.</p>
             <h3>Структура початкової мистецької освіти</h3>
             <ul>
               <li><b>Елементарний підрівень</b> — 4 роки.</li>
@@ -56,6 +56,22 @@ export default function Admission() {
             </ul>
             <p>Після кожного рівня видається свідоцтво державного зразка.</p>
             <p className="muted" role="note">Структуру рівнів і строки слід звірити з чинною редакцією Положення про мистецьку школу на сайті Міністерства культури, а умови прийому — зі школою, до остаточної публікації.</p>
+          </section>
+          <section id="documents" className="docs" aria-labelledby="docs-h">
+            <ResonanceGraphic className="docs__art" variant="resonance" />
+            <span className="eyebrow">Перший крок до світу мистецтва</span>
+            <h2 id="docs-h">Документи, необхідні для вступу</h2>
+            <p className="lead">Для вступу до Одеської школи мистецтв №16 батьки або законні представники дитини особисто подають до адміністрації школи такі документи:</p>
+            <ul className="docs__grid">{docs.map(({ n, Icon, t, d }) => (
+              <li key={n} className="docs__card"><span className="docs__ico" aria-hidden="true"><Icon size={26} /></span><span className="docs__n">{n}</span><h3>{t}</h3><p>{d}</p></li>))}
+            </ul>
+            <p className="docs__note" role="note">Заява про вступ оформлюється безпосередньо в школі під час подання документів.</p>
+            <div className="docs__contract"><span className="docs__ico docs__ico--lav" aria-hidden="true"><Handshake size={28} /></span>
+              <div><h3>Договір про надання освітніх послуг</h3><p>Під час оформлення зарахування на навчання між Одеською школою мистецтв №16 та одним із батьків або законним представником дитини укладається договір про надання освітніх послуг.</p></div></div>
+            <div className="docs__where"><span className="docs__pin" aria-hidden="true"><MapPin size={28} /></span>
+              <div><h3>Куди подавати документи?</h3><p>Одеська школа мистецтв №16.</p><p>Адреса: м. Одеса, площа Молоді, 17.</p><p>Документи подаються особисто до адміністрації школи.</p></div></div>
+            <div className="docs__ask"><div><h3>Залишилися запитання?</h3><p>Ми допоможемо зробити перший крок у світ мистецтва.</p></div>
+              <Link className="btn btn--lime" to="/admission#consultation">Записатися на консультацію</Link></div>
           </section>
           <div id="consultation" className="tile tile--plum consult">
             <div>

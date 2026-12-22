@@ -201,3 +201,25 @@ a.tile:hover .pearl { transform: translateY(-3px); }
   .hero { padding-bottom: calc(var(--aw) * .95 + 40px); }
   .hero__arty { right: auto; left: max(24px, calc((100vw - var(--maxw)) / 2 + 24px)); }
 }
+
+/* Документи для вступу */
+.docs { position: relative; overflow: hidden; margin: 0 0 24px; padding: clamp(22px,4vw,44px); border-radius: 28px; background: #F6F1EA; color: #281D35; display: grid; gap: 18px; }
+.docs > *:not(.docs__art) { position: relative; z-index: 1; }
+.docs__art { position: absolute; right: -40px; top: -30px; width: 380px; max-width: 70%; opacity: .16; pointer-events: none; z-index: 0; }
+.docs h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,4vw,2.8rem); margin: 0; color: #281D35; }
+.docs h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin: 0 0 4px; }
+.docs p { margin: 0; }
+.docs__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .docs__grid { grid-template-columns: 1fr 1fr; } }
+.docs__card { position: relative; display: grid; gap: 6px; align-content: start; padding: 22px; border-radius: 22px; background: #F3DFE8; }
+.docs__card:nth-child(2) { background: #E3DBEF; } .docs__card:nth-child(3) { background: #DFEAC0; } .docs__card:nth-child(4) { background: #F3DFE8; }
+.docs__ico { width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,.7); display: grid; place-items: center; color: #281D35; }
+.docs__n { position: absolute; top: 18px; right: 20px; font-weight: 800; letter-spacing: .08em; opacity: .5; }
+.docs__note { padding: 14px 18px; border-radius: 16px; background: rgba(255,255,255,.7); border-left: 4px solid #C5DB74; }
+.docs__contract, .docs__where, .docs__ask { display: flex; gap: 18px; align-items: flex-start; padding: 24px; border-radius: 24px; }
+.docs__contract { background: #E3DBEF; } .docs__ico--lav { background: #F6F1EA; }
+.docs__where { background: #281D35; color: #F6F1EA; } .docs__where h3 { color: #F6F1EA; }
+.docs__pin { width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,.1); display: grid; place-items: center; color: #C5DB74; flex: none; }
+.docs__ask { background: #F3DFE8; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.docs__ask .btn { background: #C5DB74; color: #281D35; }
+@media (max-width: 560px) { .docs__contract, .docs__where { flex-direction: column; } .docs__ask .btn { width: 100%; text-align: center; } }
