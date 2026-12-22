@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { FilePen, FileText, ShieldCheck, FilePlus2, Handshake, MapPin, ClipboardList, Palette, CalendarRange, ListChecks, CalendarClock, Wallet, Armchair, CircleHelp, MessageCircle, ArrowLeft, Sparkles } from 'lucide-react';
+import { FilePen, FileText, ShieldCheck, FilePlus2, Handshake, MapPin, ClipboardList, Palette, CalendarRange, ListChecks, CalendarClock, Wallet, Armchair, CircleHelp, MessageCircle, ArrowLeft, Sparkles, Phone } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { ConsultationForm } from '../components/ConsultationForm';
 import { directions } from '../data/directions';
 import { parentFaq } from '../data/parents';
 import { ResonanceGraphic } from '../components/ResonanceGraphic';
 import { useSeo } from '../hooks/useSeo';
+import { contacts } from '../data/site';
+import { telHref } from '../utils/safeUrl';
 
 const docs = [
   { n: '01', Icon: FilePen, t: 'Заява про вступ', d: 'Заява про вступ до мистецької школи на ім’я директора.' },
@@ -71,8 +73,8 @@ export default function Admission() {
       <p>Вік дитини визначається на 1 вересня поточного року. Вступ відбувається за результатами вступних випробувань.</p>
       <ol className="adm-steps">{steps.map((s, i) => (
         <li key={s.t}><span className="steps__n">{i + 1}</span><div><b>{s.t}</b><p className="muted">{s.d}</p>
-          {s.to === '#consultation' ? <button type="button" className="linkbtn" onClick={toForm}>Перейти до форми</button>
-            : s.to === '#documents' ? <button type="button" className="linkbtn" onClick={() => open('documents')}>Відкрити перелік</button>
+          {s.to === '#consultation' ? <button type="button" className="adm-linkbtn" onClick={toForm}>Перейти до форми</button>
+            : s.to === '#documents' ? <button type="button" className="adm-linkbtn" onClick={() => open('documents')}>Відкрити перелік</button>
             : <Link to={s.to}>Відкрити</Link>}</div></li>))}</ol>
       <h3>Структура початкової мистецької освіти</h3>
       <ul>
@@ -136,6 +138,7 @@ export default function Admission() {
           <div id="terms" className="adm-top">
             <Link className="btn btn--lime btn--sm" to="/discovery"><Sparkles size={16} aria-hidden="true" /> Пройти ART DISCOVERY 16</Link>
             <button type="button" className="btn btn--ghost btn--sm" onClick={toForm}><MessageCircle size={16} aria-hidden="true" /> Записатися на консультацію</button>
+            {telHref(contacts.phone) && <a className="btn btn--ghost btn--sm" href={telHref(contacts.phone)!}><Phone size={16} aria-hidden="true" /> {contacts.phone}</a>}
           </div>
           {current ? (
             <>

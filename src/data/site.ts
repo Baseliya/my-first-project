@@ -17,7 +17,7 @@ export const site = {
 
 // Підтверджені дані — лише ті, що надані в ТЗ. null = ще не підтверджено.
 export const contacts = {
-  phone: null as string | null,
+  phone: '(048) 720-23-52' as string | null,
   email: null as string | null,
   workHours: null as string | null,
   receptionHours: null as string | null,

@@ -252,7 +252,7 @@ a.tile:hover .pearl { transform: translateY(-3px); }
 .adm-more button:hover { background: #DFEAC0; } .adm-more button:focus-visible { outline: 3px solid #281D35; }
 .adm-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .adm-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: #fff; } .adm-steps p { margin: 2px 0 4px; }
-.linkbtn { all: unset; cursor: pointer; color: #281D35; text-decoration: underline; font-weight: 600; } .linkbtn:focus-visible { outline: 3px solid #281D35; }
+.adm-linkbtn { all: unset; cursor: pointer; color: #281D35; text-decoration: underline; font-weight: 600; } .adm-linkbtn:focus-visible { outline: 3px solid #281D35; }
 .adm-ages { list-style: none; padding: 0; display: grid; gap: 8px; }
 .adm-ages li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 16px; background: #fff; }
 .adm-links { padding-left: 1.1em; display: grid; gap: 6px; }

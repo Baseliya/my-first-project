@@ -4,7 +4,7 @@ import { Waves } from 'lucide-react';
 import { contacts, footerExtra, navItems, site } from '../data/site';
 import { DEMO_SECTIONS } from '../data/demoFlag';
 import { useMotion } from '../hooks/useMotion';
-import { safeUrl } from '../utils/safeUrl';
+import { safeUrl, telHref } from '../utils/safeUrl';
 import { ResonanceGraphic } from './ResonanceGraphic';
 
 function Header() {
@@ -45,7 +45,7 @@ function Footer() {
           <div>
             <h3>Контакти</h3>
             <p>{site.address}</p>
-            {contacts.phone && <p>{contacts.phone}</p>}
+            {contacts.phone && <p>{telHref(contacts.phone) ? <a href={telHref(contacts.phone)!}>{contacts.phone}</a> : contacts.phone}</p>}
             {contacts.email && <p>{contacts.email}</p>}
             {social.length > 0 && <ul>{social.map(([k, v]) => <li key={k}><a href={safeUrl(v) ?? '#'} rel="noopener noreferrer" target="_blank">{k}</a></li>)}</ul>}
             <ul style={{ marginTop: 6 }}>{footerExtra.filter((n) => n.to !== '/transparency').map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}</ul>
