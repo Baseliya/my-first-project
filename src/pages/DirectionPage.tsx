@@ -6,7 +6,7 @@ import { Faq } from '../components/Faq';
 import { SoonBadge } from '../components/DemoNotice';
 import { getDirection } from '../data/directions';
 import { getPearlByDirection } from '../data/pearls';
-import { teachers } from '../data/teachers';
+import { teachers, staffOrder } from '../data/teachers';
 import { useSeo } from '../hooks/useSeo';
 import NotFound from './NotFound';
 
@@ -16,7 +16,10 @@ export default function DirectionPage() {
   useSeo(d ? `${d.title} — напрям навчання` : 'Напрям не знайдено', d?.intro);
   if (!d) return <NotFound />;
   const pearl = getPearlByDirection(d.id);
-  const staff = teachers.filter((t) => !t.isTemplate && t.directionIds.includes(d.id));
+  const order = staffOrder[d.id] ?? [];
+  const staff = teachers.filter((t) => !t.isTemplate && t.directionIds.includes(d.id))
+    .sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
+  const staffTitle = d.id === 'piano' ? 'Викладачі та концертмейстери' : 'Викладачі';
   return (
     <>
       <PageHero eyebrow={d.group === 'music' ? 'Музичне мистецтво' : 'Образотворче мистецтво'} title={d.title} lead={d.tagline}
@@ -35,8 +38,8 @@ export default function DirectionPage() {
             <p><b>{d.ageNote}</b></p>
             <ul>{d.admission.map((x) => <li key={x}>{x}</li>)}</ul>
             <h2>Освітня програма</h2><p>{d.program}</p>
-            <h2>Викладачі</h2>
-            {staff.length ? <ul>{staff.map((t) => <li key={t.slug}><Link to={`/about/teachers/${t.slug}`}>{t.name}</Link></li>)}</ul>
+            <h2>{staffTitle}</h2>
+            {staff.length ? <ul>{staff.map((t) => <li key={t.slug}><Link to={`/about/teachers/${t.slug}`}><b>{t.name}</b></Link>{d.id === 'piano' && t.position && <><br /><span className="muted">{t.position}</span></>}</li>)}</ul>
               : <p className="muted">Інформація про викладачів напряму буде додана після підтвердження. <Link to="/about/teachers/shablon">Приклад шаблону сторінки викладача</Link>.</p>}
           </div>
           <aside>

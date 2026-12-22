@@ -23,10 +23,12 @@ export const teachers: Teacher[] = [
   { slug: 'anastasiia-yuriivna', name: 'Анастасія Юріївна', directionIds: ['visual'], subjects: 'Образотворче мистецтво' },
   { slug: 'alla-volodymyrivna', name: 'Алла Володимирівна', directionIds: [], subjects: 'Теоретичні дисципліни' },
   { slug: 'mariia-mykhailivna', name: 'Марія Михайлівна', directionIds: ['voice'], subjects: 'Сольний спів, вокальний ансамбль' },
-  { slug: 'herasymiuk-natalia', name: 'Герасимюк Наталя', directionIds: ['piano'], subjects: 'Фортепіано' },
-  { slug: 'svitlana-volodymyrivna', name: 'Світлана Володимирівна', directionIds: ['piano'], subjects: 'Фортепіано' },
-  { slug: 'olena-vasylivna', name: 'Олена Василівна', directionIds: ['voice'], subjects: 'Сольний спів' },
-  { slug: 'olha-vasylivna', name: 'Ольга Василівна', directionIds: ['piano'], subjects: 'Фортепіано' },
+  { slug: 'tetiana-stanislavivna', name: 'Тетяна Станіславівна', directionIds: ['piano'], position: 'Викладач та концертмейстер', subjects: 'Фортепіано' },
+  { slug: 'svitlana-volodymyrivna', name: 'Світлана Володимирівна', directionIds: ['piano'], position: 'Викладач та концертмейстер', subjects: 'Фортепіано' },
+  { slug: 'tamara-anatoliivna', name: 'Тамара Анатоліївна', directionIds: ['piano'], position: 'Викладач та концертмейстер', subjects: 'Фортепіано' },
+  { slug: 'natalia-vasylivna', name: 'Наталя Василівна', directionIds: ['piano'], position: 'Концертмейстер', subjects: 'Фортепіано' },
+  { slug: 'olena-vasylivna', name: 'Олена Василівна', directionIds: ['voice', 'piano'], position: 'Викладач', subjects: 'Сольний спів' },
+  { slug: 'olha-vasylivna', name: 'Ольга Василівна', directionIds: [], subjects: 'Фортепіано' },
   { slug: 'oleh-mykolaiovych', name: 'Олег Миколайович', directionIds: [], subjects: 'Імпровізація' },
   { slug: 'marharyta-volodymyrivna', name: 'Маргарита Володимирівна', directionIds: ['voice'], subjects: 'Сольний спів' },
   { slug: 'mariia-vadymivna', name: 'Марія Вадимівна', directionIds: [], position: 'Завідувачка відділу вокально-теоретичних дисциплін, викладачка теоретичних дисциплін', subjects: 'Теоретичні дисципліни' },
@@ -36,3 +38,8 @@ export const teachers: Teacher[] = [
   { slug: 'maryna-oleksandrivna', name: 'Марина Олександрівна', directionIds: ['visual'], subjects: 'Образотворче мистецтво' },
   { slug: 'natalia-viktorivna', name: 'Наталя Вікторівна', directionIds: ['visual'], subjects: 'Образотворче мистецтво' },
 ];
+
+/** Порядок викладачів на сторінці напряму (slug). Якщо напряму тут немає — порядок зі списку вище. */
+export const staffOrder: Partial<Record<DirectionId, string[]>> = {
+  piano: ['tetiana-stanislavivna', 'svitlana-volodymyrivna', 'olena-vasylivna', 'tamara-anatoliivna', 'natalia-vasylivna'],
+};
