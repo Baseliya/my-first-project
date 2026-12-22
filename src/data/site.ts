@@ -23,7 +23,7 @@ export const contacts = {
   receptionHours: null as string | null,
   mapEmbedUrl: null as string | null,
   social: {
-    facebook: null as string | null,
+    facebook: 'https://www.facebook.com/share/g/153Cc7KsBnb/' as string | null,
     instagram: null as string | null,
     telegram: null as string | null,
     youtube: null as string | null,
