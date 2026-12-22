@@ -69,7 +69,7 @@ export default function Admission() {
             <div className="docs__contract"><span className="docs__ico docs__ico--lav" aria-hidden="true"><Handshake size={28} /></span>
               <div><h3>Договір про надання освітніх послуг</h3><p>Під час оформлення зарахування на навчання між Одеською школою мистецтв №16 та одним із батьків або законним представником дитини укладається договір про надання освітніх послуг.</p></div></div>
             <div className="docs__where"><span className="docs__pin" aria-hidden="true"><MapPin size={28} /></span>
-              <div><h3>Куди подавати документи?</h3><p>Одеська школа мистецтв №16.</p><p>Адреса: м. Одеса, площа Молоді, 17.</p><p>Документи подаються особисто до адміністрації школи.</p></div></div>
+              <div><h3>Куди подавати документи?</h3><p>Одеська школа мистецтв №16.</p><p>Адреса: м. Одеса, площа Молоді, 17.</p><p>Документи подаються особисто до адміністрації школи, кабінет 101.</p></div></div>
             <div className="docs__ask"><div><h3>Залишилися запитання?</h3><p>Ми допоможемо зробити перший крок у світ мистецтва.</p></div>
               <Link className="btn btn--lime" to="/admission#consultation">Записатися на консультацію</Link></div>
           </section>
