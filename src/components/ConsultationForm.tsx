@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { directions } from '../data/directions';
-import { site } from '../data/site';
+import { site, contacts } from '../data/site';
 import { DemoNotice } from './DemoNotice';
+import { telHref } from '../utils/safeUrl';
 import { buildLeadPayload } from '../utils/leads';
 
 interface Values { parent: string; age: string; direction: string; phone: string; message: string; consent: boolean }
@@ -27,6 +28,8 @@ export function ConsultationForm({ initialDirection = '', recommended = '' }: { 
   const [v, setV] = useState<Values>({ parent: '', age: '', direction: initialDirection, phone: '', message: '', consent: false });
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState(false);
+  const noteRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { if (done) noteRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [done]);
   const set = <K extends keyof Values>(k: K, val: Values[K]) => setV((p) => ({ ...p, [k]: val }));
 
   const submit = (ev: FormEvent) => {
@@ -38,7 +41,7 @@ export function ConsultationForm({ initialDirection = '', recommended = '' }: { 
     // TODO(backend): надіслати payload на сервер; успіх показувати тільки після підтвердження збереження (HTTP 201 + id).
     const payload = buildLeadPayload({ parent: v.parent, phone: v.phone, age: v.age, direction: v.direction, message: v.message, consent: v.consent, shareDiscovery: share, recommended });
     void payload; // у демо-режимі відкидається, нікуди не передається
-    setDone(true);
+    setDone(true); // лише демонстраційна перевірка: нічого не збережено і не надіслано
     setV({ parent: '', age: '', direction: '', phone: '', message: '', consent: false });
   };
 
@@ -48,11 +51,6 @@ export function ConsultationForm({ initialDirection = '', recommended = '' }: { 
   return (
     <form className="form" onSubmit={submit} noValidate>
       {!site.consultationBackendEnabled && <DemoNotice><b>Демонстраційний режим.</b> Форму перевіряємо, але заявка нікуди не надсилається, а введені дані не зберігаються.</DemoNotice>}
-      {done && (
-        <p className="notice notice--ok" role="status">
-          Демонстраційна перевірка пройдена: усі обов’язкові поля заповнені правильно. <b>Заявку не надіслано</b> — серверну частину ще не підключено. Для запису зверніться до школи за офіційними контактами.
-        </p>
-      )}
       <div className="field"><label htmlFor="f-parent">Ім’я одного з батьків *</label>
         <input id="f-parent" autoComplete="name" value={v.parent} onChange={(e) => set('parent', e.target.value)} {...aria('parent')} />{err('parent')}</div>
       <div className="field"><label htmlFor="f-age">Вік дитини (років) *</label>
@@ -74,6 +72,11 @@ export function ConsultationForm({ initialDirection = '', recommended = '' }: { 
           <small className="muted">Без цієї згоди результат тесту не передається: тест працює лише у вашому браузері.</small></div>
       )}
       <button className="btn btn--lime" type="submit">Записатися на консультацію</button>
+      {done && (
+        <p className="notice notice--ok" role="status" ref={noteRef} tabIndex={-1}>
+          <span><b>Дані заповнено правильно, але заявку ще не надіслано.</b> Серверну частину поки не підключено, тому форма працює в демонстраційному режимі. Щоб записатися зараз, зателефонуйте: <a href={telHref(contacts.phone) ?? '#'}>{contacts.phone}</a>.</span>
+        </p>
+      )}
     </form>
   );
 }
