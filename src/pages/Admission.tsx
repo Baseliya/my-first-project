@@ -172,7 +172,7 @@ export default function Admission() {
           <div id="consultation" ref={formRef} className="tile tile--plum consult">
             <div>
               <span className="eyebrow">Консультація</span><h2>Записатися на консультацію</h2>
-              <p className="lead">Педагоги допоможуть обрати напрям і відповідять на запитання про вступ.</p>
+              <p className="lead">Педагоги допоможуть обрати напрям і дадуть відповіді на запитання про вступ.</p>
               {picked && <p className="badge badge--lime">Напрям з ART DISCOVERY: {picked.title}</p>}
             </div>
             <div className="consult__form"><ConsultationForm key={valid} initialDirection={valid} recommended={valid} /></div>
