@@ -51,59 +51,52 @@ def page(w,h,bg,inner,name,seed=1,hcol='#A69ABF',hop=.35):
 brand=lambda x,y,dark=False:f'<div class=brand style="left:{x}px;top:{y}px;color:{"#F6F1EA" if dark else "#281D35"}"><img src="logo.jpg">ART SPACE 16</div>'
 DIRS=['Фортепіано','Гітара','Укулеле','Баян та акордеон','Сольний спів','Образотворче мистецтво']
 chips=''.join(f'<span class="chip c{i%3+1}">{d}</span>' for i,d in enumerate(DIRS))
-# 1 post 1080x1350
-page(1080,1350,'#F6F1EA',f'''{brand(70,64)}
-<div style="position:absolute;left:70px;top:200px;width:620px"><div class=eyebrow>Одеська школа мистецтв №16</div>
-<h1 style="font-size:112px;margin-top:22px">Знайомтеся: ART SPACE 16</h1>
-<p style="font-size:38px;line-height:1.35;margin-top:34px;max-width:560px">Знайдіть напрям за 2 хвилини та запишіться на консультацію.</p></div>
-<img class=arty src="arty.webp" style="right:-20px;top:300px;width:470px">
-<div style="position:absolute;left:70px;top:900px;width:940px">{chips}</div>
+# ===== Реклама всього сайту =====
+SECT=['Напрями','Вступ','ART DISCOVERY','Батькам','ART GALLERY','ART LAB','Події','Контакти']
+schips=''.join(f'<span class="chip c{i%3+1}">{d}</span>' for i,d in enumerate(SECT))
+page(1080,1350,'#F6F1EA',f"""{brand(70,64)}
+<div style="position:absolute;left:70px;top:200px;width:640px"><div class=eyebrow>Одеська школа мистецтв №16</div>
+<h1 style="font-size:108px;margin-top:22px">Уся школа мистецтв в одному місці</h1>
+<p style="font-size:36px;line-height:1.35;margin-top:30px;max-width:560px">Напрями, вступ, тест ART DISCOVERY, галерея, події й контакти на сайті ART SPACE 16.</p></div>
+<img class=arty src="arty.webp" style="right:-20px;top:300px;width:450px">
+<div style="position:absolute;left:70px;top:930px;width:940px">{schips}</div>
 <div style="position:absolute;left:70px;bottom:70px;right:70px;display:flex;justify-content:space-between;align-items:center">
-<span class="pill lime" style="font-size:36px">Пройдіть тест ART DISCOVERY</span><span style="font-size:34px;font-weight:700">{PHONE}</span></div>''','1-post',1)
-# carousel
+<span class="pill lime" style="font-size:36px">Відкрийте сайт школи</span><span style="font-size:34px;font-weight:700">{PHONE}</span></div>""",'1-post',1)
 def slide(n,bg,inner,dark=False,seed=2):
     page(1080,1350,bg,f'{brand(70,64,dark)}<div style="position:absolute;right:70px;top:76px;font-weight:800;font-size:30px;opacity:.6;color:{"#F6F1EA" if dark else "#281D35"}">{n}/4</div>{inner}',f'2-carousel-{n}',seed,'#F6F1EA' if dark else '#A69ABF',.18 if dark else .35)
-slide(1,'#281D35','''<div style="position:absolute;left:70px;top:300px;width:900px;color:#F6F1EA"><div class=eyebrow style="color:#C5DB74;opacity:1">ART SPACE 16</div><h1 style="font-size:150px;margin-top:26px">Знайдіть напрям за 2 хвилини</h1></div>
-<img class=arty src="arty.webp" style="right:30px;bottom:170px;width:520px">
-<span class="pill lime" style="position:absolute;left:70px;bottom:90px;font-size:36px">Гортайте далі →</span>''',True,3)
-slide(2,'#E3DBEF','''<div style="position:absolute;left:70px;top:260px;width:940px"><div class=eyebrow>Крок 1</div><h1 style="font-size:140px;margin-top:20px">Пройдіть тест ART DISCOVERY</h1>
-<p style="font-size:40px;line-height:1.4;margin-top:44px;max-width:820px">Тест займе близько 2 хвилин і допоможе підібрати напрям за віком і характером дитини. Він працює на сайті школи.</p></div>
-<div class="card glass" style="position:absolute;left:70px;right:70px;bottom:120px;font-size:34px;font-weight:700;display:flex;justify-content:space-between;align-items:center"><span>Тест — на сайті ART SPACE 16</span><span class="pill lime" style="font-size:30px;padding:16px 30px">Пройти тест</span></div>''',False,4)
-slide(3,'#F3DFE8','''<div style="position:absolute;left:70px;top:230px;width:940px"><div class=eyebrow>Крок 2</div><h1 style="font-size:130px;margin-top:18px">Дізнайтеся вік вступу</h1></div>
-<div class="card glass" style="position:absolute;left:70px;right:70px;top:640px;font-size:40px;line-height:1.55">
-<div style="display:flex;justify-content:space-between"><b>Фортепіано</b><span>з 6 років</span></div>
-<div style="display:flex;justify-content:space-between"><b>Сольний спів</b><span>з 6 років</span></div>
-<div style="display:flex;justify-content:space-between"><b>Образотворче мистецтво</b><span>з 6 років</span></div>
-<div style="display:flex;justify-content:space-between"><b>Укулеле</b><span>з 7 років</span></div>
-<div style="display:flex;justify-content:space-between"><b>Баян та акордеон</b><span>8–9 років</span></div>
-<div style="display:flex;justify-content:space-between"><b>Гітара</b><span>з 9 років</span></div></div>
-<p style="position:absolute;left:70px;bottom:90px;font-size:30px;font-weight:700;opacity:.75">Вік дитини визначається на 1 вересня.</p>''',False,5)
-slide(4,'#DFEAC0',f'''<div style="position:absolute;left:70px;top:230px;width:940px"><div class=eyebrow>Крок 3</div><h1 style="font-size:140px;margin-top:18px">Запишіться на консультацію</h1>
-<p style="font-size:40px;line-height:1.4;margin-top:36px">Педагоги допоможуть обрати напрям і розкажуть про вступ.</p></div>
-<div class="card plum" style="position:absolute;left:70px;right:70px;bottom:110px;font-size:36px;line-height:1.5"><div style="font-size:56px;font-weight:800;color:#C5DB74">{PHONE}</div>
-<div>м. Одеса, площа Молоді, 17</div><div style="opacity:.8;margin-top:8px">Документи подаються особисто до адміністрації школи, кабінет 101.</div></div>
-<img class=arty src="arty.webp" style="right:40px;top:640px;width:340px">''',False,6)
-# 3 story 1080x1920
-page(1080,1920,'linear-gradient(170deg,#281D35 0%,#3a2b50 60%,#281D35 100%)',f'''{brand(70,90,True)}
-<div style="position:absolute;left:70px;top:300px;width:940px;color:#F6F1EA"><div class=eyebrow style="color:#C5DB74;opacity:1">Одеська школа мистецтв №16</div>
-<h1 style="font-size:170px;margin-top:30px">Знайдіть напрям за 2 хвилини</h1></div>
-<img class=arty src="arty.webp" style="left:230px;top:900px;width:620px">
-<div style="position:absolute;left:70px;right:70px;bottom:120px;text-align:center">
-<span class="pill lime" style="font-size:46px;padding:28px 54px">Пройдіть тест ART DISCOVERY</span>
-<div style="color:#F6F1EA;font-size:40px;font-weight:700;margin-top:44px">або зателефонуйте: {PHONE}</div></div>''','3-story',7,'#F6F1EA',.16)
-# 4 visual 1200x628
-page(1200,628,'#F6F1EA',f'''{brand(56,40)}
-<div style="position:absolute;left:56px;top:150px;width:680px"><div class=eyebrow style="font-size:20px">Вступ до школи мистецтв</div>
-<h1 style="font-size:86px;margin-top:14px">Від тесту до консультації</h1>
-<div style="margin-top:22px"><span class="chip c1" style="font-size:22px;padding:10px 20px">ART DISCOVERY</span><span class="chip c2" style="font-size:22px;padding:10px 20px">Документи</span><span class="chip c3" style="font-size:22px;padding:10px 20px">Консультація</span></div></div>
+def row(a,b): return f'<div style="display:flex;justify-content:space-between;gap:20px"><b>{a}</b><span>{b}</span></div>'
+slide(1,'#281D35',"""<div style="position:absolute;left:70px;top:290px;width:900px;color:#F6F1EA"><div class=eyebrow style="color:#C5DB74;opacity:1">ART SPACE 16</div><h1 style="font-size:118px;margin-top:26px">Уся школа мистецтв на одному сайті</h1></div>
+<img class=arty src="arty.webp" style="right:30px;bottom:150px;width:430px">
+<span class="pill lime" style="position:absolute;left:70px;bottom:90px;font-size:36px">Гортайте далі →</span>""",True,3)
+slide(2,'#E3DBEF',f"""<div style="position:absolute;left:70px;top:230px;width:940px"><div class=eyebrow>Напрями і вступ</div><h1 style="font-size:120px;margin-top:18px">Шість напрямів навчання</h1></div>
+<div class="card glass" style="position:absolute;left:70px;right:70px;top:640px;font-size:38px;line-height:1.55">
+{row('Фортепіано','з 6 років')}{row('Сольний спів','з 6 років')}{row('Образотворче мистецтво','з 6 років')}{row('Укулеле','з 7 років')}{row('Баян та акордеон','8–9 років')}{row('Гітара','з 9 років')}</div>
+<p style="position:absolute;left:70px;bottom:80px;font-size:30px;font-weight:700;opacity:.75;width:940px">Вік визначається на 1 вересня. Умови вступу і документи — у розділі «Вступ до школи».</p>""",False,4)
+slide(3,'#F3DFE8',f"""<div style="position:absolute;left:70px;top:230px;width:940px"><div class=eyebrow>Вибір і запис</div><h1 style="font-size:120px;margin-top:18px">Знайдіть напрям за 2 хвилини</h1></div>
+<div class="card glass" style="position:absolute;left:70px;right:70px;top:700px;font-size:38px;line-height:1.45"><b>ART DISCOVERY</b> — тест, який підкаже напрям за віком і характером дитини.<br><br><b>Консультація</b> — педагоги допоможуть обрати напрям і розкажуть про вступ.</div>
+<span class="pill lime" style="position:absolute;left:70px;bottom:90px;font-size:36px">Записатися: {PHONE}</span>""",False,5)
+slide(4,'#DFEAC0',f"""<div style="position:absolute;left:70px;top:230px;width:940px"><div class=eyebrow>Життя школи</div><h1 style="font-size:120px;margin-top:18px">Галерея, лабораторія, події</h1></div>
+<div class="card glass" style="position:absolute;left:70px;right:70px;top:640px;font-size:36px;line-height:1.5"><b>ART GALLERY</b> — галерея творчості<br><b>ART LAB</b> — лабораторії для дітей<br><b>Новини та події</b> — афіша й архів<br><b>Батькам</b> — навчальний рік</div>
+<div class="card plum" style="position:absolute;left:70px;right:70px;bottom:90px;font-size:32px;line-height:1.4"><b style="color:#C5DB74;font-size:44px">{PHONE}</b><br>м. Одеса, площа Молоді, 17</div>""",False,6)
+page(1080,1920,'linear-gradient(170deg,#281D35 0%,#3a2b50 60%,#281D35 100%)',f"""{brand(70,90,True)}
+<div style="position:absolute;left:70px;top:290px;width:940px;color:#F6F1EA"><div class=eyebrow style="color:#C5DB74;opacity:1">Одеська школа мистецтв №16</div>
+<h1 style="font-size:160px;margin-top:30px">Уся школа на одному сайті</h1></div>
+<div style="position:absolute;left:70px;top:1010px;width:940px">{schips.replace('30px','40px').replace('14px 26px','18px 32px')}</div>
+<img class=arty src="arty.webp" style="right:20px;top:1330px;width:400px">
+<div style="position:absolute;left:70px;bottom:120px;width:560px">
+<span class="pill lime" style="font-size:42px;padding:26px 46px">Відкрийте сайт</span>
+<div style="color:#F6F1EA;font-size:36px;font-weight:700;margin-top:36px">{PHONE}</div></div>""",'3-story',7,'#F6F1EA',.16)
+page(1200,628,'#F6F1EA',f"""{brand(56,40)}
+<div style="position:absolute;left:56px;top:150px;width:700px"><div class=eyebrow style="font-size:20px">Одеська школа мистецтв №16</div>
+<h1 style="font-size:78px;margin-top:14px">Усе про школу на одному сайті</h1>
+<div style="margin-top:20px"><span class="chip c1" style="font-size:21px;padding:9px 18px">Напрями</span><span class="chip c2" style="font-size:21px;padding:9px 18px">Вступ</span><span class="chip c3" style="font-size:21px;padding:9px 18px">ART DISCOVERY</span><span class="chip c1" style="font-size:21px;padding:9px 18px">Галерея</span><span class="chip c2" style="font-size:21px;padding:9px 18px">Події</span></div></div>
 <div style="position:absolute;right:0;top:0;bottom:0;width:380px;background:#281D35"></div>
 <img class=arty src="arty.webp" style="right:34px;top:70px;width:320px">
-<div style="position:absolute;left:56px;bottom:40px;display:flex;gap:26px;align-items:center"><span class="pill lime" style="font-size:26px;padding:14px 28px">Записатися на консультацію</span><b style="font-size:26px">{PHONE}</b></div>''','4-visual',8)
-# video frames 1080x1920
+<div style="position:absolute;left:56px;bottom:40px;display:flex;gap:26px;align-items:center"><span class="pill lime" style="font-size:26px;padding:14px 28px">Відкрийте сайт школи</span><b style="font-size:26px">{PHONE}</b></div>""",'4-visual',8)
 def vf(i,bg,inner,dark=True,seed=1): page(1080,1920,bg,f'{brand(70,90,dark)}{inner}',f'5-video-{i}',seed,'#F6F1EA' if dark else '#A69ABF',.16 if dark else .35)
-vf(1,'#281D35','<div style="position:absolute;left:70px;top:520px;width:940px;color:#F6F1EA"><h1 style="font-size:190px">Знайдіть напрям за 2 хвилини</h1></div><img class=arty src="arty.webp" style="right:40px;bottom:160px;width:600px">')
-vf(2,'#F6F1EA',f'<div style="position:absolute;left:70px;top:330px;width:940px"><div class=eyebrow>Шість напрямів</div><h1 style="font-size:130px;margin-top:20px">Музика й образотворче мистецтво</h1></div><div style="position:absolute;left:70px;top:1000px;width:940px">{chips.replace("30px","40px").replace("14px 26px","20px 34px")}</div>',False,2)
-vf(3,'#E3DBEF','<div style="position:absolute;left:70px;top:420px;width:940px"><div class=eyebrow>ART DISCOVERY</div><h1 style="font-size:170px;margin-top:24px">Знайдіть напрям за 2 хвилини</h1><p style="font-size:52px;line-height:1.35;margin-top:50px">Пройдіть тест ART DISCOVERY на сайті школи: він підкаже напрям за віком і характером дитини.</p></div>',False,3)
-vf(4,'#F3DFE8','<div style="position:absolute;left:70px;top:380px;width:940px"><div class=eyebrow>Вік вступу</div><h1 style="font-size:140px;margin-top:20px">Фортепіано, спів, образотворче — з 6 років</h1><p style="font-size:50px;line-height:1.4;margin-top:50px">Укулеле — з 7. Баян та акордеон — 8–9. Гітара — з 9. Вік на 1 вересня.</p></div>',False,4)
-vf(5,'#281D35',f'<div style="position:absolute;left:70px;top:430px;width:940px;color:#F6F1EA"><h1 style="font-size:170px">Запишіться на консультацію</h1><div style="font-size:90px;font-weight:800;color:#C5DB74;margin-top:60px">{PHONE}</div><div style="font-size:46px;margin-top:20px">м. Одеса, площа Молоді, 17</div></div><img class=arty src="arty.webp" style="right:50px;bottom:140px;width:480px">',True,5)
+vf(1,'#281D35','<div style="position:absolute;left:70px;top:500px;width:940px;color:#F6F1EA"><div class=eyebrow style="color:#C5DB74;opacity:1">Одеська школа мистецтв №16</div><h1 style="font-size:170px;margin-top:30px">Уся школа мистецтв на одному сайті</h1></div><img class=arty src="arty.webp" style="right:40px;bottom:140px;width:520px">')
+vf(2,'#F6F1EA',f'<div style="position:absolute;left:70px;top:330px;width:940px"><div class=eyebrow>Напрями навчання</div><h1 style="font-size:130px;margin-top:20px">Шість напрямів: музика й образотворче мистецтво</h1></div><div style="position:absolute;left:70px;top:1050px;width:940px">{chips.replace("30px","40px").replace("14px 26px","20px 34px")}</div>',False,2)
+vf(3,'#E3DBEF','<div style="position:absolute;left:70px;top:380px;width:940px"><div class=eyebrow>Вступ і ART DISCOVERY</div><h1 style="font-size:140px;margin-top:24px">Умови вступу, документи та тест на 2 хвилини</h1><p style="font-size:50px;line-height:1.35;margin-top:50px">Тест підкаже напрям, а консультація допоможе з вступом.</p></div>',False,3)
+vf(4,'#F3DFE8','<div style="position:absolute;left:70px;top:340px;width:940px"><div class=eyebrow>Життя школи</div><h1 style="font-size:140px;margin-top:20px">Галерея, лабораторія, події, розділ для батьків</h1><p style="font-size:48px;line-height:1.4;margin-top:50px">ART GALLERY, ART LAB, афіша та розділ «Батькам».</p></div>',False,4)
+vf(5,'#281D35',f'<div style="position:absolute;left:70px;top:430px;width:940px;color:#F6F1EA"><h1 style="font-size:170px">Відкрийте сайт та запишіться</h1><div style="font-size:90px;font-weight:800;color:#C5DB74;margin-top:60px">{PHONE}</div><div style="font-size:46px;margin-top:20px">м. Одеса, площа Молоді, 17</div></div><img class=arty src="arty.webp" style="right:50px;bottom:140px;width:480px">',True,5)
 print('ok')
