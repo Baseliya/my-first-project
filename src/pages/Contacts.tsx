@@ -20,7 +20,7 @@ export default function Contacts() {
             <dl className="dl">{rows.map(([k, v]) => <><dt key={k}>{k}</dt><dd>{k === 'Телефон' && telHref(v) ? <a href={telHref(v)!}>{v}</a> : (v ?? <Pending />)}</dd></>)}</dl></article>
           <article className="tile tile--lavender c-12"><span className="eyebrow">Офіційні соціальні мережі</span>
             <ul className="plain inline">{Object.entries(contacts.social).map(([k, v]) => <li key={k}>{safeUrl(v) ? <a href={safeUrl(v)!} target="_blank" rel="noopener noreferrer">{k}</a> : <span style={{ textTransform: 'capitalize' }}>{k}: <Pending /></span>}</li>)}</ul>
-            <p style={{ fontSize: '.85rem', marginBottom: 0 }}>Непідтверджені контакти й посилання не вигадуємо. Додайте їх у <code>src/data/site.ts</code>.</p></article>
+            <p style={{ fontSize: '.85rem', marginBottom: 0 }}>Контакти, яких школа ще не підтвердила, з’являться після підтвердження.</p></article>
           {contacts.mapEmbedUrl && <iframe className="tile c-12" title="Карта розташування школи" src={contacts.mapEmbedUrl} loading="lazy" style={{ border: 0, minHeight: 360 }} />}
         </div>
       </section>

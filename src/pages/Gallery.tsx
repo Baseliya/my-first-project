@@ -33,7 +33,7 @@ export default function Gallery() {
             <>
               <ChronoFilters value={filter} onChange={setFilter}
                 years={distinct(all.map((i) => calendarYearOf(i.eventDate)))} academicYears={distinct(all.map((i) => academicYearOf(i.eventDate)))} categories={distinct(all.map((i) => i.category))} />
-              {needsConsent && <DemoNotice>Фотографії дітей показано для демонстрації. Перед публічним розміщенням потрібно підтвердити дозволи (див. README, поле <code>consentConfirmed</code>).</DemoNotice>}
+              {needsConsent && <DemoNotice>Матеріали галереї показано для демонстрації. Фотографії дітей з’являться лише після письмової згоди.</DemoNotice>}
               <div className="masonry">
                 {items.map((it, i) => (
                   <button key={it.id} className="masonry__item" onClick={() => setOpen(i)} aria-label={`Відкрити: ${it.title}`}>
@@ -44,7 +44,7 @@ export default function Gallery() {
               </div>
               {items.length === 0 && <p className="muted">За обраними фільтрами матеріалів поки немає.</p>}
               <div className="tile tile--pearl" style={{ marginTop: 28 }}>
-                <p style={{ margin: 0 }}><b>PERSONAL EXHIBITION</b> та <b>ART EXHIBITION</b> очікують на наповнення: додайте записи у <code>src/data/gallery.ts</code> — вони автоматично потраплять у правильний хронологічний порядок.</p>
+                <p style={{ margin: 0 }}><b>PERSONAL EXHIBITION</b> та <b>ART EXHIBITION</b> очікують на наповнення: нові матеріали з’являтимуться тут у хронологічному порядку.</p>
               </div>
             </>
           )}

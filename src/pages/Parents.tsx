@@ -26,7 +26,7 @@ export default function Parents() {
                 <div><h3>Семестри</h3><ul className="plain">{year.semesters.map((s) => <li key={s.label}><b>{s.label}:</b> {short(s.from)}–{short(s.to)}</li>)}</ul></div>
                 <div><h3>Канікули</h3><ul className="plain">{year.breaks.map((s) => <li key={s.label}><b>{s.label}:</b> {short(s.from)}–{short(s.to)}</li>)}</ul></div>
               </div>
-              <p className="muted" style={{ fontSize: '.8rem' }}>Дати можна змінити у <code>src/data/parents.ts</code> — додайте наступний навчальний рік окремим записом.</p>
+              <p className="muted" style={{ fontSize: '.8rem' }}>Дати наступного навчального року з’являться після підтвердження школою.</p>
             </article>
             <article className="tile tile--lime c-4"><span className="eyebrow">З чого почати</span><p>Пройдіть ART DISCOVERY, а потім запишіться на консультацію.</p><Link to="/discovery" className="btn btn--plum btn--sm" style={{ alignSelf: 'flex-start' }}>ART DISCOVERY</Link></article>
           </div>
