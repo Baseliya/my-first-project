@@ -17,12 +17,11 @@ function Header() {
           <span className="brand__t"><b>{site.brand}</b><span>Одеська школа мистецтв №16</span></span>
         </Link>
         <nav className="nav" aria-label="Головна навігація">
-          {navItems.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'}>{n.label}</NavLink>)}
+          {navItems.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={'cta' in n && n.cta ? 'nav__cta' : undefined}>{n.label}</NavLink>)}
         </nav>
         <button className="icon-btn" onClick={toggle} aria-pressed={enabled} aria-label={enabled ? 'Вимкнути анімацію' : 'Увімкнути анімацію'} title="Анімація">
           <Waves size={20} />
         </button>
-        <Link to="/admission" className="btn btn--lime btn--sm header__cta">Вступ до школи</Link>
       </div>
     </header>
   );
@@ -42,7 +41,7 @@ function Footer() {
             <p>{site.slogan}. <span style={{ opacity: .65 }}>{site.sloganEn}</span></p>
           </div>
           <div><h3>Навігація</h3><ul>{navItems.slice(0, half).map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}</ul></div>
-          <div><h3>&nbsp;</h3><ul>{navItems.slice(half).map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}<li><Link to="/admission">Вступ до школи</Link></li></ul></div>
+          <div><h3>&nbsp;</h3><ul>{navItems.slice(half).map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}</ul></div>
           <div>
             <h3>Контакти</h3>
             <p>{site.address}</p>

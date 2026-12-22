@@ -37,6 +37,7 @@ export default function DirectionPage() {
             <h2>Умови вступу</h2>
             <p><b>{d.ageNote}</b></p>
             <ul>{d.admission.map((x) => <li key={x}>{x}</li>)}</ul>
+            <p><Link to="/admission#terms">Умови вступу до школи</Link></p>
             <h2>Освітня програма</h2><p>{d.program}</p>
             <h2>{staffTitle}</h2>
             {staff.length ? <ul>{staff.map((t) => <li key={t.slug}><Link to={`/about/teachers/${t.slug}`}><b>{t.name}</b></Link>{d.id === 'piano' && t.position && <><br /><span className="muted">{t.position}</span></>}</li>)}</ul>

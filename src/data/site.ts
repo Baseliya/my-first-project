@@ -34,6 +34,7 @@ export const navItems = [
   { to: '/', label: 'Головна' },
   { to: '/about', label: 'Про школу' },
   { to: '/directions', label: 'Напрями навчання' },
+  { to: '/admission', label: 'Вступ до школи', cta: true },
   { to: '/discovery', label: 'ART DISCOVERY' },
   { to: '/gallery', label: 'ART GALLERY' },
   { to: '/lab', label: 'ART LAB' },

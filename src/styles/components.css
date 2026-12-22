@@ -223,3 +223,40 @@ a.tile:hover .pearl { transform: translateY(-3px); }
 .docs__ask { background: #F3DFE8; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .docs__ask .btn { background: #C5DB74; color: #281D35; }
 @media (max-width: 560px) { .docs__contract, .docs__where { flex-direction: column; } .docs__ask .btn { width: 100%; text-align: center; } }
+
+/* Вступ до школи: інтерактивні картки */
+.adm-top { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; scroll-margin-top: 90px; }
+.adm-grid { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .adm-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .adm-grid { grid-template-columns: repeat(3, 1fr); } }
+.adm-card { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-s); }
+.adm-card button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%; min-height: 150px; padding: 22px; display: grid; align-content: start; gap: 6px; transition: transform .3s var(--ease); }
+.adm-card button:hover { transform: translateY(-3px); } .adm-card button:focus-visible { outline: 3px solid #281D35; outline-offset: -3px; }
+.adm-card b { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; line-height: 1.15; color: #281D35; }
+.adm-card .muted { color: #281D35; opacity: .72; font-size: .92rem; }
+.adm-card__ico { width: 48px; height: 48px; border-radius: 15px; background: rgba(255,255,255,.7); display: grid; place-items: center; color: #281D35; margin-bottom: 6px; }
+.adm-card--rose { background: #F3DFE8; } .adm-card--lav { background: #E3DBEF; } .adm-card--lime { background: #DFEAC0; }
+.adm-card--plum { background: #281D35; } .adm-card--plum b, .adm-card--plum span:not(.adm-card__ico) { color: #F6F1EA; } .adm-card--plum .adm-card__ico { color: #C5DB74; background: rgba(255,255,255,.1); }
+.adm-back { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 999px; background: #E3DBEF; color: #281D35; font-weight: 700; margin-bottom: 16px; }
+.adm-back:focus-visible { outline: 3px solid #281D35; }
+.adm-detail { position: relative; overflow: hidden; margin-bottom: 18px; padding: clamp(22px,4vw,44px); border-radius: 28px; background: #F6F1EA; color: #281D35; scroll-margin-top: 90px; }
+.adm-detail > *:not(.adm-detail__art) { position: relative; z-index: 1; }
+.adm-detail__art { position: absolute; right: -40px; top: -30px; width: 380px; max-width: 70%; opacity: .14; pointer-events: none; }
+.adm-detail h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem,4vw,2.6rem); margin: 0 0 14px; color: #281D35; }
+.adm-detail h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; margin: 18px 0 4px; }
+.adm-detail__body { display: grid; gap: 12px; } .adm-detail__body p, .adm-detail__body ul { margin: 0; }
+.adm-detail__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; padding-top: 16px; border-top: 1px solid rgba(40,29,53,.12); }
+.adm-detail .btn--ghost { color: #281D35; border-color: #281D35; }
+.adm-more { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.adm-more button { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-s); font-size: .85rem; font-weight: 600; color: #281D35; }
+.adm-more button:hover { background: #DFEAC0; } .adm-more button:focus-visible { outline: 3px solid #281D35; }
+.adm-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.adm-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: #fff; } .adm-steps p { margin: 2px 0 4px; }
+.linkbtn { all: unset; cursor: pointer; color: #281D35; text-decoration: underline; font-weight: 600; } .linkbtn:focus-visible { outline: 3px solid #281D35; }
+.adm-ages { list-style: none; padding: 0; display: grid; gap: 8px; }
+.adm-ages li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 16px; background: #fff; }
+.adm-links { padding-left: 1.1em; display: grid; gap: 6px; }
+.adm-faq { display: grid; gap: 10px; } .adm-faq details { background: #fff; border-radius: 16px; padding: 12px 16px; } .adm-faq summary { cursor: pointer; font-weight: 700; } .adm-faq p { margin: 8px 0 0; }
+.nav a.nav__cta { background: #C5DB74; color: #281D35; font-weight: 800; } .nav a.nav__cta:hover { background: #d4e68a; } .nav a.nav__cta[aria-current='page'] { box-shadow: 0 0 0 2px #fff inset; color: #281D35; }
+.adm-detail .docs__where, .adm-detail .docs__where h3, .adm-detail .docs__where p { color: #F6F1EA; }
+.adm-detail .docs__where h3 { margin: 0 0 4px; }
